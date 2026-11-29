@@ -3,6 +3,7 @@
 
 # include <unistd.h>
 # include <limits.h>
+# include <stdlib.h>
 # include <stdio.h>
 
 # define TRUE 1
@@ -10,10 +11,9 @@
 
 typedef int	t_bool;
 
-typedef struct s_node i
+typedef struct s_node
 {
-	int				value;
-	int				index;
+	int				val;
 	struct s_node	*prev;
 	struct s_node	*next;
 }	t_node;
@@ -21,7 +21,6 @@ typedef struct s_node i
 typedef struct s_stack
 {
 	t_node	*top;
-	t_node	*bottom;
 	size_t	size;
 }	t_stack;
 
@@ -33,4 +32,15 @@ typedef enum e_strategy
 	ADAPTIVE
 }	t_strategy;
 
+t_node  *ft_new_node(int val);
+void    ft_lstadd_front(t_stack *stack, t_node *new);
+void    ft_lstadd_back(t_stack *stack, t_node *new);
+void    ft_lst_rmv(t_stack *stack, t_node *node);
+void    ft_lstclear(t_stack *stack);
+void    list_printf(t_stack *stack);
+void    sa(t_stack *stack);
+void    sb(t_stack *stack);
+void    pa(t_stack *stack_a, t_stack *stack_b);
+void    pb(t_stack *stack_b, t_stack *stack_a);
+//rotate funcs 
 #endif
