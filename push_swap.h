@@ -32,15 +32,19 @@ typedef enum e_strategy
 	ADAPTIVE
 }	t_strategy;
 
-t_node  *ft_new_node(int val);
-void    ft_lstadd_front(t_stack *stack, t_node *new);
-void    ft_lstadd_back(t_stack *stack, t_node *new);
-void    ft_lst_rmv(t_stack *stack, t_node *node);
-void    ft_lstclear(t_stack *stack);
-void    list_printf(t_stack *stack);
-void    sa(t_stack *stack);
-void    sb(t_stack *stack);
-void    pa(t_stack *stack_a, t_stack *stack_b);
-void    pb(t_stack *stack_b, t_stack *stack_a);
-//rotate funcs 
+t_node	*ft_new_node(int val);
+void	ft_lstadd_front(t_stack *stack, t_node *new);
+void	ft_lstadd_back(t_stack *stack, t_node *new);
+void	ft_lst_rmv(t_stack *stack, t_node *node);
+void	ft_lstclear(t_stack *stack);
+void	list_printf(t_stack *stack);
+void	sa(t_stack *stack);
+void	sb(t_stack *stack);
+void	pa(t_stack *stack_a, t_stack *stack_b);
+void	pb(t_stack *stack_b, t_stack *stack_a);
+void	ra(t_stack *stack);
+void	rb(t_stack *stack);
+void	rra(t_stack *stack);
+void	rrb(t_stack *stack);
+void	rrr(t_stack *stack_a, t_stack *stack_b);
 #endif
