@@ -2,10 +2,10 @@
 
 void	sa(t_stack *stack)
 {
-	if (stack->size < 2)
-		return ;
 	int	tmp_val;
 
+	if (stack->size < 2)
+		return ;
 	tmp_val = stack->top->val;
 	stack->top->val = stack->top->next->val;
 	stack->top->next->val = tmp_val;
@@ -13,10 +13,10 @@ void	sa(t_stack *stack)
 
 void	sb(t_stack *stack)
 {
-	if (stack->size < 2)
-		return ;
 	int	tmp_val;
 
+	if (stack->size < 2)
+		return ;
 	tmp_val = stack->top->val;
 	stack->top->val = stack->top->next->val;
 	stack->top->next->val = tmp_val;

@@ -3,6 +3,7 @@
 void	pa(t_stack *stack_a, t_stack *stack_b)
 {
 	t_node	*tmp;
+
 	if (stack_b->size == 0)
 		return ;
 	tmp = stack_b->top;
@@ -13,6 +14,7 @@ void	pa(t_stack *stack_a, t_stack *stack_b)
 void	pb(t_stack *stack_b, t_stack *stack_a)
 {
 	t_node	*tmp;
+
 	if (stack_a->size == 0)
 		return ;
 	tmp = stack_a->top;
