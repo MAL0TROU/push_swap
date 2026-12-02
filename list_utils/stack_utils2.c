@@ -13,3 +13,12 @@ void	ft_lstclear(t_stack *stack)
 		free(current);
 	}
 }
+
+void	ft_stack_init(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
+{
+	stack_a->top = NULL;
+	stack_b->top = NULL;
+	stack_a->size = 0;
+	stack_b->size = 0;
+	*ops = {0};
+}

@@ -1,6 +1,6 @@
 #include "push_swap.h"
 
-void	sa(t_stack *stack)
+void	sa(t_stack *stack, t_ops *ops)
 {
 	int	tmp_val;
 
@@ -9,9 +9,11 @@ void	sa(t_stack *stack)
 	tmp_val = stack->top->val;
 	stack->top->val = stack->top->next->val;
 	stack->top->next->val = tmp_val;
+	write(1, "sa\n", 3);
+	ops->sa++;
 }
 
-void	sb(t_stack *stack)
+void	sb(t_stack *stack, t_ops *ops)
 {
 	int	tmp_val;
 
@@ -20,6 +22,8 @@ void	sb(t_stack *stack)
 	tmp_val = stack->top->val;
 	stack->top->val = stack->top->next->val;
 	stack->top->next->val = tmp_val;
+	write(1, "sb\n", 3);
+	ops->sb++;
 }
 
 void	ss(t_stack *stack_a, t_stack *stack_b)

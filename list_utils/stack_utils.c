@@ -85,9 +85,10 @@ void	ft_lst_rmv(t_stack *stack, t_node *node)
 
 void	list_printf(t_stack *stack)
 {
+	t_node	*current;
+
 	if (!stack || !stack->top || !stack->size)
 		return ;
-	t_node	*current;
 	current = stack->top;
 	while (1)
 	{
