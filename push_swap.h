@@ -6,11 +6,6 @@
 # include <stdlib.h>
 # include <stdio.h>
 
-# define TRUE 1
-# define FALSE 0
-
-typedef int	t_bool;
-
 typedef struct s_node
 {
 	int				val;
@@ -23,6 +18,19 @@ typedef struct s_stack
 	t_node	*top;
 	size_t	size;
 }	t_stack;
+
+typedef struct s_ops
+{
+	size_t	sa;
+	size_t	sb;
+	size_t	pa;
+	size_t	pb;
+	size_t	ra;
+	size_t	rb;
+	size_t	rra;
+	size_t	rrb;
+	size_t	rrr;
+}	t_ops;
 
 typedef enum e_strategy
 {
@@ -38,13 +46,13 @@ void	ft_lstadd_back(t_stack *stack, t_node *new);
 void	ft_lst_rmv(t_stack *stack, t_node *node);
 void	ft_lstclear(t_stack *stack);
 void	list_printf(t_stack *stack);
-void	sa(t_stack *stack);
-void	sb(t_stack *stack);
-void	pa(t_stack *stack_a, t_stack *stack_b);
-void	pb(t_stack *stack_b, t_stack *stack_a);
-void	ra(t_stack *stack);
-void	rb(t_stack *stack);
-void	rra(t_stack *stack);
-void	rrb(t_stack *stack);
-void	rrr(t_stack *stack_a, t_stack *stack_b);
+void	sa(t_stack *stack, t_ops *ops);
+void	sb(t_stack *stack, t_ops *ops);
+void	pa(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
+void	pb(t_stack *stack_b, t_stack *stack_a, t_ops *ops);
+void	ra(t_stack *stack, t_ops *ops);
+void	rb(t_stack *stack, t_ops *ops);
+void	rra(t_stack *stack, t_ops *ops);
+void	rrb(t_stack *stack, t_ops *ops);
+void	rrr(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
 #endif
