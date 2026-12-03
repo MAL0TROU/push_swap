@@ -1,0 +1,248 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   main.c                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/03 19:04:30 by mhmichi          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "push_swap.h"
+
+static int	ft_put_error(char *err)
+{
+	if (!err)
+		return (-1);
+	write(2, err, ft_strlen(err));
+	return (-1);
+}
+
+static int	get_nparts(char *s, char c)
+{
+	size_t	i;
+	int		nparts;
+
+	i = 0;
+	nparts = 1;
+	if (!s)
+		return (0);
+	while (s[i] == c && s[i])
+		i++;
+	if (!s[i])
+		return (0);
+	while (s[i])
+	{
+		if (i < ft_strlen(s) - 1)
+			if (s[i] == c && s[i + 1] != c)
+				nparts++;
+		i++;
+	}
+	return (nparts);
+}
+
+static void	free_db(void **ptr, size_t size)
+{
+	while (size > 0)
+		free(ptr[--size]);
+	free(ptr);
+}
+
+char	ft_isnum(char *s)
+{
+	while (*s)
+	{
+		if (!ft_isdigit(*s))
+			return (0);
+		s++;
+	}
+	return (1);
+}
+
+char	is_valid_stack(t_stack *stack)
+{
+	t_node	*current;
+	t_node	*s;
+
+	if (!stack)
+		return (0);
+	if (!stack->top)
+		return (0);
+	current = stack->top;
+	while (current->next != stack->top)
+	{
+		s = current->next;
+		while (s->next != current)
+		{
+			if (s->val == current->val)
+				return (0);
+			s = s->next;
+		}
+		if (s->val == current->val)
+			return (0);
+		current = current->next;
+	}
+	return (1);
+}
+
+t_stack	*to_stack(char **strs)
+{
+	t_stack	*stack;
+	size_t	i;
+	t_node	*node;
+
+	if (!strs)
+		return (NULL);
+	i = 0;
+	while (strs[i])
+		i++;
+	stack = malloc(sizeof(t_stack));
+	if (!stack)
+		return (NULL);
+	stack->size = i;
+	stack->top = NULL;
+	node = NULL;
+	i = 0;
+	while (i < stack->size - 1 && strs[stack->size - i - 1])
+	{
+		if (!ft_isnum(strs[stack->size - i - 1]))
+		{
+			ft_lstclear(stack);
+			return (NULL);
+		}
+		node = malloc(sizeof(t_node));
+		if (!node)
+		{
+			ft_lstclear(stack);
+			return (NULL);
+		}
+		node->val = ft_atoi(strs[stack->size - i - 1]);
+		ft_lstadd_back(stack, node);
+		i++;
+	}
+	node = malloc(sizeof(t_node));
+	if (!node)
+	{
+		ft_lstclear(stack);
+		return (NULL);
+	}
+	node->val = ft_atoi(strs[stack->size - i - 1]);
+	ft_lstadd_back(stack, node);
+	return (stack);
+}
+
+t_strategy	extract_strategy(char *arg)
+{
+	if (!arg)
+		return (-1);
+	if (ft_strncmp(arg, SIMP_ARG, MAX(ft_strlen(arg), ft_strlen(SIMP_ARG))) == 0)
+		return (SIMPLE);
+	else if (ft_strncmp(arg, MEDI_ARG, MAX(ft_strlen(arg), ft_strlen(MEDI_ARG))) == 0)
+		return (MEDIUM);
+	else if (ft_strncmp(arg, COMP_ARG, MAX(ft_strlen(arg), ft_strlen(COMP_ARG))) == 0)
+		return (COMPLEX);
+	else if (ft_strncmp(arg, ADAP_ARG, MAX(ft_strlen(arg), ft_strlen(ADAP_ARG))) == 0)
+		return (ADAPTIVE);
+	else if (ft_isnum(arg))
+		return (ADAPTIVE);
+	return (ERROR);
+}
+
+char	**parse(char **argv, int count, t_strategy *stg, int *size)
+{
+	char	**strs;
+	char	**parts;
+	size_t	i;
+	size_t	j;
+
+	if (!argv || count <= 0)
+		return (NULL);
+	i = 0;
+	*size = 0;
+	while (i < count)
+		*size += get_nparts(argv[i++], SPACE);
+	i = 0;
+	*stg = extract_strategy(argv[0]);
+	if (*stg > 0 && !ft_isnum(argv[0]))
+		i++;
+	else if (*stg == -1)
+		return (NULL);
+	(*size) -= i;
+	strs = (char **)malloc(sizeof(char *) * (*size + 1));
+	if (!strs)
+		return (NULL);
+	*size = 0;
+	while (i < count)
+	{
+		parts = ft_split(argv[i], SPACE);
+		if (!parts)
+		{
+			free_db(strs, *size);
+			return (NULL);
+		}
+		j = 0;
+		while (parts[j])
+		{
+			strs[*size] = ft_strdup(parts[j]);
+			if (!strs[*size])
+			{
+				free_db(parts, get_nparts(argv[i], SPACE));
+				free_db(strs, *size);
+				return (NULL);
+			}
+			j++;
+			(*size)++;
+		}
+		free_db((void **)parts, j);
+		i++;
+	}
+	strs[*size] = NULL;
+	return (strs);
+}
+
+int	main(int argc, char *argv[])
+{
+	t_stack	*a;
+	t_stack	*b;
+	t_ops	*ops;
+	char	**args;
+	size_t	args_count;
+	int	stg;
+
+	args_count = 0;
+	if (argc <= 1)
+		return (ft_put_error("Error\n"));
+	args = parse(&argv[1], argc - 1, &stg, &args_count);
+	if (!args)
+		return (ft_put_error("Error\n"));
+	a = to_stack(args);
+	if (!a || !is_valid_stack(a))
+	{
+		ft_lstclear(a);
+		free(a);
+		ft_lstclear(b);
+		free(b);
+		free_db(args, args_count);
+		return (ft_put_error("Error\n"));
+	}
+	b = malloc(sizeof(t_stack));
+	if (!b)
+	{
+		ft_lstclear(a);
+		free(a);
+		free(b);
+		free_db(args, args_count);
+		return (ft_put_error("Error\n"));
+	}
+	ft_stack_init(b, ops);
+	list_printf(a);
+	list_printf(b);
+	ft_lstclear(a);
+	free(a);
+	ft_lstclear(b);
+	free(b);
+	free_db(args, args_count);
+	return (0);
+}

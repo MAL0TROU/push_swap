@@ -6,6 +6,14 @@
 # include <stdlib.h>
 # include <stdio.h>
 
+# define MAX(a, b) (a > b) ? a : b
+
+# define SPACE ' '
+# define SIMP_ARG "--simple"
+# define MEDI_ARG "--medium"
+# define COMP_ARG "--complex"
+# define ADAP_ARG "--adaptive"
+
 typedef struct s_node
 {
 	int				val;
@@ -37,7 +45,8 @@ typedef enum e_strategy
 	SIMPLE,
 	MEDIUM,
 	COMPLEX,
-	ADAPTIVE
+	ADAPTIVE,
+	ERROR
 }	t_strategy;
 
 t_node	*ft_new_node(int val);
