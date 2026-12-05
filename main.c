@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/05 13:08:27 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/05 14:33:07 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -143,6 +143,14 @@ t_stack	*to_stack(char **strs)
 	return (stack);
 }
 
+void	print_ops(t_ops *ops)
+{
+	size_t	total;
+
+	while (ops
+		total = ops->
+}
+
 t_strategy	extract_strategy(char *arg)
 {
 	if (!arg)
@@ -249,6 +257,7 @@ int	main(int argc, char *argv[])
 	{
 		printf("SIMPLE SORT %d:\n", stg);
 		simple_sort(a, b, &ops);
+		print_ops(&ops);
 	}
 	list_printf(a, "a");
 	list_printf(b, "b");
