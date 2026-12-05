@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/05 10:51:12 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/05 13:08:27 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -175,7 +175,7 @@ char	**parse(char **argv, int count, t_strategy *stg, int *size)
 		*size += get_nparts(argv[i++], SPACE);
 	i = 0;
 	*stg = extract_strategy(argv[0]);
-	if (*stg > 0 && !ft_isnum(argv[0]))
+	if (*stg >= 0 && !ft_isnum(argv[0]))
 		i++;
 	else if (*stg == -1)
 		return (NULL);
@@ -219,7 +219,7 @@ int	main(int argc, char *argv[])
 	t_ops	ops;
 	char	**args;
 	size_t	args_count;
-	int	stg;
+	t_strategy	stg;
 
 	args_count = 0;
 	if (argc <= 1)
@@ -230,10 +230,6 @@ int	main(int argc, char *argv[])
 	a = to_stack(args);
 	if (!a || !is_valid_stack(a))
 	{
-		ft_lstclear(a);
-		free(a);
-		ft_lstclear(b);
-		free(b);
 		free_db(args, args_count);
 		return (ft_put_error("Error\n"));
 	}
@@ -242,7 +238,6 @@ int	main(int argc, char *argv[])
 	{
 		ft_lstclear(a);
 		free(a);
-		free(b);
 		free_db(args, args_count);
 		return (ft_put_error("Error\n"));
 	}
@@ -250,17 +245,11 @@ int	main(int argc, char *argv[])
 	ft_stack_init(b, &ops);
 	list_printf(a, "a");
 	list_printf(b, "b");
-	pb(b, a, &ops);
-	pb(b, a, &ops);
-	pb(b, a, &ops);
-	pb(b, a, &ops);
-	pa(a, b, &ops);
-	pa(a, b, &ops);
-	pa(a, b, &ops);
-	pa(a, b, &ops);
-	pa(a, b, &ops);
-	pa(a, b, &ops);
-	pa(a, b, &ops);
+	if (stg == SIMPLE)
+	{
+		printf("SIMPLE SORT %d:\n", stg);
+		simple_sort(a, b, &ops);
+	}
 	list_printf(a, "a");
 	list_printf(b, "b");
 	ft_lstclear(a);
