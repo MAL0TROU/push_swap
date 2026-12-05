@@ -5,7 +5,7 @@ void	ra(t_stack *stack, t_ops *ops)
 	if (stack->size < 2)
 		return ;
 	stack->top = stack->top->next;
-	//write(1, "ra\n", 3);
+	write(1, "ra\n", 3);
 	ops->ra++;
 }
 
@@ -14,7 +14,7 @@ void	rb(t_stack *stack, t_ops *ops)
 	if (stack->size < 2)
 		return ;
 	stack->top = stack->top->next;
-	//write(1, "rb\n", 3);
+	write(1, "rb\n", 3);
 	ops->rb++;
 }
 

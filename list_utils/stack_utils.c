@@ -33,7 +33,7 @@ void	ft_lstadd_front(t_stack *stack, t_node *node)
 	stack->top->prev = node;
 	bottom->next = node;
 	stack->top = node;
-	//stack->size++;
+	stack->size++;
 }
 
 void	ft_lstadd_back(t_stack *stack, t_node *node)
@@ -52,7 +52,7 @@ void	ft_lstadd_back(t_stack *stack, t_node *node)
 	node->next = stack->top;
 	stack->top->prev->next = node;
 	stack->top->prev = node;
-	//stack->size++;
+	stack->size++;
 }
 
 void	ft_lst_rmv(t_stack *stack, t_node *node)
