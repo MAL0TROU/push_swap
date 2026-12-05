@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:16:29 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/05 15:08:30 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/05 18:18:44 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@ void	simple_sort(t_stack *a, t_stack *b, t_ops *ops)
 	size_t	rot_j;
 	size_t	rots;
 	size_t	min;
+	size_t	max;
 	size_t	size;
 	t_node	*curr_i;
 	t_node	*curr_j;
@@ -54,25 +55,45 @@ void	simple_sort(t_stack *a, t_stack *b, t_ops *ops)
 			curr_j = curr_j->prev;
 		}
 		//printf("rot_i = %d | rot_j = %d\n", rot_i, rot_j);
-		if ((rot_i - rot_j == rot_i || rot_i < rot_j) && rot_i > 0)
+		if ((rot_i - rot_j == rot_i || rot_i > rot_j) && rot_i > 0)
 		{
 			while (rot_i--)
 				ra(a, ops);
 		}
-		else if ((rot_j - rot_i == rot_j || rot_j < rot_i) && rot_j > 0)
+		else if ((rot_j - rot_i == rot_j || rot_j > rot_i) && rot_j > 0)
 		{
 			while (rot_j--)
 				rra(a, ops);
 		}
 		pb(b, a, ops);
 	}
-	min = a->top->val;
-	curr_i = a->top->next;
-	curr_j = a->top->prev;
-	if (curr_i->val > min)
-		sa(a, ops);
-	if (curr_j->val > min)
-		rra(a, ops);
+	if (a->size <= 3 && a->size)
+	{
+		min = 0;
+		max = 0;
+		if (a->top->next->val > a->top->val || a->top->prev->val > a->top->val)
+		{
+			if (a->top->next->val > a->top->prev->val)
+				max = 1;
+			else
+				max = 2;
+		}
+		if (a->top->next->val < a->top->val || a->top->prev->val < a->top->val)
+		{
+			if (a->top->next->val < a->top->prev->val)
+				min = 1;
+			else
+				min = 2;
+		}
+		if (max == 0)
+			ra(a, ops);
+		if ((max == 0 && min == 2) || (max == 2 && min == 1))
+			sa(a, ops);
+		if (max == 1)
+			rra(a, ops);
+		if (max == 1 && (min == 0 || min == 2))
+			sa(a, ops);
+	}
 	while (b->size > 0)
 		pa(a, b, ops);
 }

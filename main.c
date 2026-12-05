@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/05 14:33:07 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/05 15:45:57 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -147,8 +147,8 @@ void	print_ops(t_ops *ops)
 {
 	size_t	total;
 
-	while (ops
-		total = ops->
+	total = ops->sa + ops->sb + ops->pb + ops->pa + ops->ra + ops->rra + ops->rb + ops->rrb;
+	printf("Total operations: %zu\n", total);
 }
 
 t_strategy	extract_strategy(char *arg)
