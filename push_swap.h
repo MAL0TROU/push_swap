@@ -54,7 +54,7 @@ void	ft_lstadd_front(t_stack *stack, t_node *new);
 void	ft_lstadd_back(t_stack *stack, t_node *new);
 void	ft_lst_rmv(t_stack *stack, t_node *node);
 void	ft_lstclear(t_stack *stack);
-void	list_printf(t_stack *stack);
+void	list_printf(t_stack *stack, char *name);
 void	sa(t_stack *stack, t_ops *ops);
 void	sb(t_stack *stack, t_ops *ops);
 void	pa(t_stack *stack_a, t_stack *stack_b, t_ops *ops);

@@ -6,11 +6,20 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/03 19:04:30 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/05 10:51:12 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+
+static void	ft_print_stack_top(t_stack *stack)
+{
+	if (!stack)
+		return ;
+	if (!stack->top)
+		return ;
+	printf("Top -> %d\n", stack->top->val);
+}
 
 static int	ft_put_error(char *err)
 {
@@ -91,6 +100,7 @@ t_stack	*to_stack(char **strs)
 {
 	t_stack	*stack;
 	size_t	i;
+	size_t	size;
 	t_node	*node;
 
 	if (!strs)
@@ -101,13 +111,13 @@ t_stack	*to_stack(char **strs)
 	stack = malloc(sizeof(t_stack));
 	if (!stack)
 		return (NULL);
-	stack->size = i;
+	size = i;
 	stack->top = NULL;
 	node = NULL;
 	i = 0;
-	while (i < stack->size - 1 && strs[stack->size - i - 1])
+	while (i < size - 1 && strs[i])
 	{
-		if (!ft_isnum(strs[stack->size - i - 1]))
+		if (!ft_isnum(strs[i]))
 		{
 			ft_lstclear(stack);
 			return (NULL);
@@ -118,7 +128,7 @@ t_stack	*to_stack(char **strs)
 			ft_lstclear(stack);
 			return (NULL);
 		}
-		node->val = ft_atoi(strs[stack->size - i - 1]);
+		node->val = ft_atoi(strs[i]);
 		ft_lstadd_back(stack, node);
 		i++;
 	}
@@ -128,7 +138,7 @@ t_stack	*to_stack(char **strs)
 		ft_lstclear(stack);
 		return (NULL);
 	}
-	node->val = ft_atoi(strs[stack->size - i - 1]);
+	node->val = ft_atoi(strs[i]);
 	ft_lstadd_back(stack, node);
 	return (stack);
 }
@@ -206,7 +216,7 @@ int	main(int argc, char *argv[])
 {
 	t_stack	*a;
 	t_stack	*b;
-	t_ops	*ops;
+	t_ops	ops;
 	char	**args;
 	size_t	args_count;
 	int	stg;
@@ -236,9 +246,23 @@ int	main(int argc, char *argv[])
 		free_db(args, args_count);
 		return (ft_put_error("Error\n"));
 	}
-	ft_stack_init(b, ops);
-	list_printf(a);
-	list_printf(b);
+
+	ft_stack_init(b, &ops);
+	list_printf(a, "a");
+	list_printf(b, "b");
+	pb(b, a, &ops);
+	pb(b, a, &ops);
+	pb(b, a, &ops);
+	pb(b, a, &ops);
+	pa(a, b, &ops);
+	pa(a, b, &ops);
+	pa(a, b, &ops);
+	pa(a, b, &ops);
+	pa(a, b, &ops);
+	pa(a, b, &ops);
+	pa(a, b, &ops);
+	list_printf(a, "a");
+	list_printf(b, "b");
 	ft_lstclear(a);
 	free(a);
 	ft_lstclear(b);
