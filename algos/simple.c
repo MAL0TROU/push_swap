@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:16:29 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/06 12:13:40 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/08 13:56:15 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,48 +19,28 @@
 void	simple_sort(t_stack *a, t_stack *b, t_ops *ops)
 {
 	size_t	rot_i; // rotations holder for the iterator i
-	size_t	rot_j; // rotations holder for the iterator j
 	size_t	rots; // rotations counter
 	// the 2 following vars are used to efficiently sort a <=3 elements stack.
 	size_t	min; // index of the minumum element (This variable is also used to hold the minumum of a >3 elements stack)  
 	size_t	max; // index of the maximum element
-	size_t	size; // how much is the size of each half or the stack.
 	t_node	*curr_i; // iterator starting from the next ptr
-	t_node	*curr_j; // iterator starting from the prev ptr
 
 	while (a->size > 3) // regular simple sort
 	{
-		if (a->size % 2 == 0)
-			size = (a->size - 1) / 2 + 1; // -1 because we do not count the top, and +1 to include the element that is at the exact half of the stack excluding the top
-		else
-			size = (a->size - 1) / 2; // -1 because we do not count the top.
 		min = a->top->val; // let the minimum be the top
 		// init the iterators
 		curr_i = a->top->next;
-		curr_j = a->top->prev;
 		// init the rotations counters
 		rots = 1; // set to 1 because we do not start at the top.
 		rot_i = 0;
-		rot_j = 0;
-		while (curr_i && curr_j && (curr_i != a->top || curr_j != a->top) && size--) // iterate through the two halves of the stack
+		while (curr_i && curr_i != a->top)
 		{
 			//printf("i = %d | j = %d | min = %d\n", curr_i->val, curr_j->val, min);
 			// if we encounter a minimum
-			if (curr_i->val < min || curr_j->val < min)
+			if (curr_i->val < min)
 			{
 				// choose the minumum of both halves
-				if (curr_i->val < curr_j->val)
-				{
-					min = curr_i->val;
-					rot_i = rots;
-				
-				}
-				else if (curr_i-> val > curr_j->val)
-				{
-					min = curr_j->val;
-					rot_j = rots;
-				}
-				else // if both are equal just choose one
+				if (curr_i->val < min)
 				{
 					min = curr_i->val;
 					rot_i = rots;
@@ -70,15 +50,15 @@ void	simple_sort(t_stack *a, t_stack *b, t_ops *ops)
 			//printf("ROT = %d\n", rots);
 			// increment the iterators
 			curr_i = curr_i->next;
-			curr_j = curr_j->prev;
 		}
-		//printf("rot_i = %d | rot_j = %d\n", rot_i, rot_j);
-		if (rot_i > rot_j || rot_i == 0)
+		//printf("rot_i = %d | rots = %d\n", rot_i, rots);
+		if (rots - rot_i < a->size / 2)
 		{
-			while (rot_j--)
+			rots -= rot_i;
+			while (rots--)
 				rra(a, ops);
 		}
-		else if (rot_j > rot_i || rot_j == 0)
+		else
 		{
 			while (rot_i--)
 				ra(a, ops);
