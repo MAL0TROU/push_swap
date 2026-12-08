@@ -17,6 +17,7 @@
 typedef struct s_node
 {
 	int				val;
+	int				rank;
 	struct s_node	*prev;
 	struct s_node	*next;
 }	t_node;

@@ -6,11 +6,45 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:16:29 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/08 13:56:15 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/08 14:33:13 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "algos.h"
+
+static void	sort_small_stack(t_stack *s, t_ops *ops)
+{
+	size_t	min;
+	size_t	max;
+
+	if (s->size <= 3 && s->size)
+	{
+		min = 0;
+		max = 0;
+		if (s->top->next->val > s->top->val || s->top->prev->val > s->top->val)
+		{
+			if (s->top->next->val > s->top->prev->val)
+				max = 1;
+			else
+				max = 2;
+		}
+		if (s->top->next->val < s->top->val || s->top->prev->val < s->top->val)
+		{
+			if (s->top->next->val < s->top->prev->val)
+				min = 1;
+			else
+				min = 2;
+		}
+		if (max == 0)
+			ra(s, ops);
+		if ((max == 0 && min == 2) || (max == 2 && min == 1))
+			sa(s, ops);
+		if (max == 1)
+			rra(s, ops);
+		if (max == 1 && (min == 0 || min == 2))
+			sa(s, ops);
+	}
+}
 
 // This is a O(n^2) algorithm.
 // Apparently it is just selection sort, select the minimum in stack A and push it to stack B
@@ -66,33 +100,7 @@ void	simple_sort(t_stack *a, t_stack *b, t_ops *ops)
 		pb(b, a, ops);
 	}
 	// Sort for a <=3 elements stack
-	if (a->size <= 3 && a->size)
-	{
-		min = 0;
-		max = 0;
-		if (a->top->next->val > a->top->val || a->top->prev->val > a->top->val)
-		{
-			if (a->top->next->val > a->top->prev->val)
-				max = 1;
-			else
-				max = 2;
-		}
-		if (a->top->next->val < a->top->val || a->top->prev->val < a->top->val)
-		{
-			if (a->top->next->val < a->top->prev->val)
-				min = 1;
-			else
-				min = 2;
-		}
-		if (max == 0)
-			ra(a, ops);
-		if ((max == 0 && min == 2) || (max == 2 && min == 1))
-			sa(a, ops);
-		if (max == 1)
-			rra(a, ops);
-		if (max == 1 && (min == 0 || min == 2))
-			sa(a, ops);
-	}
+	sort_small_stack(a, ops);
 	while (b->size > 0)
 		pa(a, b, ops);
 }

@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/05 15:45:57 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/08 14:17:43 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -255,8 +255,14 @@ int	main(int argc, char *argv[])
 	list_printf(b, "b");
 	if (stg == SIMPLE)
 	{
-		printf("SIMPLE SORT %d:\n", stg);
+		printf("simple sort %d:\n", stg);
 		simple_sort(a, b, &ops);
+		print_ops(&ops);
+	}
+	else if (stg == MEDIUM)
+	{
+		printf("medium sort %d:\n", stg);
+		medium_sort(a, b, &ops);
 		print_ops(&ops);
 	}
 	list_printf(a, "a");
