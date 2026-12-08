@@ -64,4 +64,6 @@ void	rb(t_stack *stack, t_ops *ops);
 void	rra(t_stack *stack, t_ops *ops);
 void	rrb(t_stack *stack, t_ops *ops);
 void	rrr(t_stack *stack_a, t_stack *stack_b, t_ops *ops);
+void	ft_stack_init(t_stack *a, t_stack *b, t_ops *ops);
+void	simple_sort(t_stack *a, t_stack *b, t_ops *ops);
 #endif
