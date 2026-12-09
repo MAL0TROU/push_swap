@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/09 10:24:21 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/09 14:14:19 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -129,6 +129,7 @@ t_stack	*to_stack(char **strs)
 			return (NULL);
 		}
 		node->val = ft_atoi(strs[i]);
+		node->rank = 0;
 		ft_lstadd_back(stack, node);
 		i++;
 	}
@@ -139,6 +140,7 @@ t_stack	*to_stack(char **strs)
 		return (NULL);
 	}
 	node->val = ft_atoi(strs[i]);
+	node->rank = 0;
 	ft_lstadd_back(stack, node);
 	return (stack);
 }
@@ -251,22 +253,22 @@ int	main(int argc, char *argv[])
 	}
 
 	ft_stack_init(b, &ops);
-	list_printf(a, "a");
-	list_printf(b, "b");
+	//list_printf(a, "a");
+	//list_printf(b, "b");
 	if (stg == SIMPLE)
 	{
-		printf("simple sort %d:\n", stg);
+		//printf("simple sort %d:\n", stg);
 		simple_sort(a, b, &ops);
-		print_ops(&ops);
+		//print_ops(&ops);
 	}
 	else if (stg == MEDIUM)
 	{
-		printf("medium sort %d:\n", stg);
+		//printf("medium sort %d:\n", stg);
 		medium_sort(a, b, &ops);
-		print_ops(&ops);
+		//print_ops(&ops);
 	}
-	list_printf(a, "a");
-	list_printf(b, "b");
+	//list_printf(a, "a");
+	//list_printf(b, "b");
 	ft_lstclear(a);
 	free(a);
 	ft_lstclear(b);

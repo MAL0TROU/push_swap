@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:16:29 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/09 10:24:03 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/09 14:38:29 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,11 +37,9 @@ static void	sort_small_stack(t_stack *s, t_ops *ops)
 		}
 		if (max == 0)
 			ra(s, ops);
-		if ((max == 0 && min == 2) || (max == 2 && min == 1))
-			sa(s, ops);
-		if (max == 1)
+		else if (max == 1)
 			rra(s, ops);
-		if (max == 1 && (min == 0 || min == 2))
+		if ((max == 0 && min == 2) || (max == 2 && min == 1) || (max == 1 && min == 0))
 			sa(s, ops);
 	}
 }

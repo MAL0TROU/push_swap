@@ -6,45 +6,11 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:56:15 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/09 10:16:30 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/09 14:54:17 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "algos.h"
-
-static void	sort_small_stack(t_stack *s, t_ops *ops)
-{
-	size_t	min;
-	size_t	max;
-
-	if (s->size <= 3 && s->size)
-	{
-		min = 0;
-		max = 0;
-		if (s->top->next->val > s->top->val || s->top->prev->val > s->top->val)
-		{
-			if (s->top->next->val > s->top->prev->val)
-				max = 1;
-			else
-				max = 2;
-		}
-		if (s->top->next->val < s->top->val || s->top->prev->val < s->top->val)
-		{
-			if (s->top->next->val < s->top->prev->val)
-				min = 1;
-			else
-				min = 2;
-		}
-		if (max == 0)
-			rb(s, ops);
-		if ((max == 0 && min == 2) || (max == 2 && min == 1))
-			sb(s, ops);
-		if (max == 1)
-			rrb(s, ops);
-		if (max == 1 && (min == 0 || min == 2))
-			sb(s, ops);
-	}
-}
 
 static	size_t ft_sqrt(size_t	n)
 {
@@ -53,31 +19,103 @@ static	size_t ft_sqrt(size_t	n)
 	i = 0;
 	while (i * i < n && i < n / 2)
 		i++;
-	if (i * i != n)
-		i--;
 	return (i);
 
 }
 
+static	rank_elements(t_stack *s)
+{
+	int	count;
+	int	i;
+	t_node	*curr_i;
+	t_node	*curr_j;
+
+	curr_i = s->top;
+	i = 0;
+	while (curr_i && i < s->size)
+	{
+		count = 0;
+		curr_j = curr_i->next;
+		while (curr_j && curr_j != curr_i)
+		{
+			if (curr_j->val < curr_i->val)
+				count++;
+			curr_j = curr_j->next;
+		}
+		curr_i->rank = count;
+		curr_i = curr_i->next;
+		i++;
+	}
+}
+
+static	push_chunks(t_stack *a, t_stack *b, t_ops *ops)
+{
+	size_t	num_chunks;
+	size_t	chunk_index;
+	size_t	i;
+
+	num_chunks = ft_sqrt(a->size);
+	chunk_index = 0;
+	while (chunk_index < num_chunks)
+	{
+		i = 0;
+		while (i < num_chunks)
+		{
+			if (!a->top)
+				break ;
+			if (a->top->rank >= chunk_index * num_chunks && a->top->rank < (chunk_index + 1) * num_chunks)
+			{
+				pb(b, a, ops);
+				i++;
+			}
+			else
+				ra(a, ops);
+		}
+		chunk_index++;
+	}
+}
+
+static void	sort(t_stack *a, t_stack *b, t_ops *ops)
+{
+	t_node	*curr;
+	int	i;
+	int	max;
+	int	pos;
+	int	rot;
+
+	if (!b->top || b->size < 2)
+		return ;
+	while (b->size > 0)
+	{
+		i = 0;
+		pos = 0;
+		curr = b->top;
+		max = b->top->val;
+		while (i < b->size)
+		{
+			if (curr->val > max)
+			{
+				pos = i;
+				max = curr->val;
+			}
+			i++;
+			curr = curr->next;
+		}
+		rot = b->size - pos;
+		if (pos < b->size / 2)
+			while (pos--)
+				rb(b, ops);
+		else
+			while (rot--)
+				rrb(b, ops);
+		pa(a, b, ops);
+		pos = 0;
+	}
+}
+
 void	medium_sort(t_stack *a, t_stack *b, t_ops *ops)
 {
-	t_node	curr_i;
-	size_t	buckets;
-	size_t	i;
-	size_t	j;
-
-	i = 0;
-	buckets = a->size / 3;
-	while (i < buckets)
-	{
-		j = i;
-		while (i++ < j + 3 && i < a->size)
-			pb(b, a, ops);
-		sort_small_stack(b, ops);
-		while (i-- > j + 1)
-			pa(a, b, ops);
-		while (i++ < j + 3)
-			ra(a, ops);
-	}
-	simple_sort(a, b, ops);
+	rank_elements(a);
+	push_chunks(a, b, ops);
+	sort(a, b, ops);
 }

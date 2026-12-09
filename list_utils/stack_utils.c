@@ -103,3 +103,24 @@ void	list_printf(t_stack *stack, char *name)
 	}
 	printf("\n");
 }
+
+void	list_print_ranks(t_stack *stack, char *name)
+{
+	t_node	*current;
+
+	printf("%s: ", name);
+	if (!stack || !stack->top || !stack->size)
+	{
+		printf("\n");
+		return ;
+	}
+	current = stack->top;
+	while (1)
+	{
+		printf("%d ", current->rank);
+		current = current->next;
+		if (current == stack->top)
+			break ;
+	}
+	printf("\n");
+}
