@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:56:15 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/08 16:21:21 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/09 10:16:30 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,7 @@ void	medium_sort(t_stack *a, t_stack *b, t_ops *ops)
 	t_node	curr_i;
 	size_t	buckets;
 	size_t	i;
+	size_t	j;
 
 	i = 0;
 	buckets = a->size / 3;
