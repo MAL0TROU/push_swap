@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/10 13:31:52 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/11 16:56:56 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,7 +63,9 @@ char	ft_isnum(char *s)
 {
 	while (*s)
 	{
-		if (!ft_isdigit(*s))
+		if (*s == '-')
+			s++;
+		if (!*s || !ft_isdigit(*s))
 			return (0);
 		s++;
 	}
@@ -257,9 +259,9 @@ int	main(int argc, char *argv[])
 	//list_printf(b, "b");
 	if (stg == SIMPLE)
 	{
-		//printf("simple sort %d:\n", stg);
+		printf("simple sort %d:\n", stg);
 		simple_sort(a, b, &ops);
-		//print_ops(&ops);
+		print_ops(&ops);
 	}
 	else if (stg == MEDIUM)
 	{

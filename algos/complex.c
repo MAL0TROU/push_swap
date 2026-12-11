@@ -6,12 +6,11 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:47:45 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/10 19:06:11 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/11 15:00:36 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "algos.h"
-
 
 static void	sort_b(t_stack *a, t_stack *b, t_ops *ops);
 static void	sort_a(t_stack *a, t_stack *b, t_ops *ops);
@@ -41,17 +40,14 @@ static void	rank_elements(t_stack *s)
 	}
 }
 
-static void	sort_a(t_stack *a, t_stack *b, t_ops *ops, size_t size)
+static void	sort_a(t_stack *a, t_stack *b, t_ops *ops)
 {
 	int	pivot_rank;
 	t_node	*pivot;
 	int	rot;
 
-	if (size <= 3)
-	{
-		sort_small_stack(a, ops);
+	if (!a->top || a->size == 0)
 		return ;
-	}
 	rank_elements(a);
 	pivot_rank = a->size / 2;
 	pivot = a->top->next;
@@ -74,7 +70,6 @@ static void	sort_a(t_stack *a, t_stack *b, t_ops *ops, size_t size)
 	while (rot--)
 		rra(a, ops);
 	sort_a(a, b, ops);
-	sort_b(a, b, ops);
 }
 
 static void	sort_b(t_stack *a, t_stack *b, t_ops *ops)
@@ -106,10 +101,11 @@ static void	sort_b(t_stack *a, t_stack *b, t_ops *ops)
 	}
 	while (rot--)
 		rrb(b, ops);
-	sort_a(a, b, ops);
+	sort_b(a, b, ops);
 }
 
 void	complex_sort(t_stack *a, t_stack *b, t_ops *ops)
 {
 	sort_a(a, b, ops);
+	sort_b(a, b, ops);
 }
