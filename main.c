@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/11 16:56:56 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/12 11:12:17 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -158,7 +158,7 @@ void	print_ops(t_ops *ops)
 t_strategy	extract_strategy(char *arg)
 {
 	if (!arg)
-		return (-1);
+		return (INVALID_STG);
 	if (ft_strncmp(arg, SIMP_ARG, MAX(ft_strlen(arg), ft_strlen(SIMP_ARG))) == 0)
 		return (SIMPLE);
 	else if (ft_strncmp(arg, MEDI_ARG, MAX(ft_strlen(arg), ft_strlen(MEDI_ARG))) == 0)
@@ -167,17 +167,16 @@ t_strategy	extract_strategy(char *arg)
 		return (COMPLEX);
 	else if (ft_strncmp(arg, ADAP_ARG, MAX(ft_strlen(arg), ft_strlen(ADAP_ARG))) == 0)
 		return (ADAPTIVE);
-	else if (ft_isnum(arg))
-		return (ADAPTIVE);
-	return (ERROR);
+	return (INVALID_STG);
 }
 
-char	**parse(char **argv, int count, t_strategy *stg, int *size)
+char	**parse(char **argv, int count, t_strategy *stg, int *size, int *bench)
 {
 	char	**strs;
 	char	**parts;
 	size_t	i;
 	size_t	j;
+	t_strategy	old_stg;
 
 	if (!argv || count <= 0)
 		return (NULL);
@@ -186,16 +185,37 @@ char	**parse(char **argv, int count, t_strategy *stg, int *size)
 	while (i < count)
 		*size += get_nparts(argv[i++], SPACE);
 	i = 0;
-	*stg = extract_strategy(argv[0]);
-	if (*stg >= 0 && !ft_isnum(argv[0]))
-		i++;
-	else if (*stg == -1)
-		return (NULL);
-	(*size) -= i;
+	j = 0;
+	old_stg = *stg;
+	while (i < *size)
+	{
+		if (ft_strncmp(argv[i], "--", MIN(ft_strlen(argv[i]), 2)) != 0)
+		{
+			i++;
+			continue ;
+		}
+		if (ft_strncmp(argv[i], BENCH_ARG, MAX(ft_strlen(argv[i]), ft_strlen(BENCH_ARG))) == 0)
+		{
+			if (*bench)
+				return (NULL);
+			*bench = 1;
+			i++;
+			continue ;
+		}
+		*stg = extract_strategy(argv[i++]);
+		if (j > 0 && old_stg != *stg)
+			*stg = INVALID_STG;
+		if (*stg == INVALID_STG)
+			return (NULL);
+		old_stg = *stg;
+		j++;
+	}
+	(*size) -= j;
 	strs = (char **)malloc(sizeof(char *) * (*size + 1));
 	if (!strs)
 		return (NULL);
 	*size = 0;
+	i = 0;
 	while (i < count)
 	{
 		parts = ft_split(argv[i], SPACE);
@@ -207,6 +227,11 @@ char	**parse(char **argv, int count, t_strategy *stg, int *size)
 		j = 0;
 		while (parts[j])
 		{
+			if (!ft_isnum(parts[j]))
+			{
+				j++;
+				continue ;
+			}
 			strs[*size] = ft_strdup(parts[j]);
 			if (!strs[*size])
 			{
@@ -232,11 +257,14 @@ int	main(int argc, char *argv[])
 	char	**args;
 	size_t	args_count;
 	t_strategy	stg;
+	int	bench;
 
+	bench = 0;
+	stg = ADAPTIVE;
 	args_count = 0;
 	if (argc <= 1)
 		return (ft_put_error("Error\n"));
-	args = parse(&argv[1], argc - 1, &stg, &args_count);
+	args = parse(&argv[1], argc - 1, &stg, &args_count, &bench);
 	if (!args)
 		return (ft_put_error("Error\n"));
 	a = to_stack(args);
@@ -253,8 +281,9 @@ int	main(int argc, char *argv[])
 		free_db(args, args_count);
 		return (ft_put_error("Error\n"));
 	}
-
 	ft_stack_init(b, &ops);
+	if (bench)
+		printf("bench enabled.\n");
 	//list_printf(a, "a");
 	//list_printf(b, "b");
 	if (stg == SIMPLE)
@@ -270,7 +299,13 @@ int	main(int argc, char *argv[])
 		print_ops(&ops);
 	}
 	else if (stg == COMPLEX)
+	{
+		printf("complex sort %d:\n", stg);
 		complex_sort(a, b, &ops);
+		print_ops(&ops);
+	}
+	else if (stg == ADAPTIVE)
+		printf("adaptive sort %d:\n", stg);
 	//list_printf(a, "a");
 	//list_printf(b, "b");
 	ft_lstclear(a);

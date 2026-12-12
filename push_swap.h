@@ -7,8 +7,10 @@
 # include <stdio.h>
 
 # define MAX(a, b) (a > b) ? a : b
+# define MIN(a, b) (a < b) ? a : b
 
 # define SPACE ' '
+# define BENCH_ARG "--bench"
 # define SIMP_ARG "--simple"
 # define MEDI_ARG "--medium"
 # define COMP_ARG "--complex"
@@ -47,7 +49,7 @@ typedef enum e_strategy
 	MEDIUM,
 	COMPLEX,
 	ADAPTIVE,
-	ERROR
+	INVALID_STG
 }	t_strategy;
 
 t_node	*ft_new_node(int val);
