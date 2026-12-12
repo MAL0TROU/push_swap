@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/12 11:12:17 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/12 11:47:52 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -300,9 +300,9 @@ int	main(int argc, char *argv[])
 	}
 	else if (stg == COMPLEX)
 	{
-		printf("complex sort %d:\n", stg);
+		//printf("complex sort %d:\n", stg);
 		complex_sort(a, b, &ops);
-		print_ops(&ops);
+		//print_ops(&ops);
 	}
 	else if (stg == ADAPTIVE)
 		printf("adaptive sort %d:\n", stg);
