@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 15:47:45 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/12 14:20:58 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/12 16:52:50 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ void	complex_sort(t_stack *a, t_stack *b, t_ops *ops)
 		n++;
 		max /= 2;
 	}
-
 	x = 0;
 	while (n--)
 	{
