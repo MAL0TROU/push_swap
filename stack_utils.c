@@ -1,4 +1,4 @@
-#include "../push_swap.h"
+#include "utils.h"
 
 t_node	*ft_new_node(int value)
 {

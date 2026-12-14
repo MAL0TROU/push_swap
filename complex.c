@@ -58,14 +58,6 @@ void	complex_sort(t_stack *a, t_stack *b, t_ops *ops)
 	rank_elements(a);
 	while (i < bits)
 	{
-		n++;
-		max /= 2;
-	}
-	x = 0;
-	while (n--)
-	{
-		size = a->size;
-		while (size--)
 		len = a->size;
 		j = 0;
 		while (j < len) //len cause when pb() the size of a is decremented and we need the old size so that's why sa7bi ch3ayr
