@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.c                                            :+:      :+:    :+:   */
+/*   gen_utils.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:52:40 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/14 14:52:55 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/16 12:34:23 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "utils.h"
+#include "gen_utils.h"
 
 void	free_db(void **ptr, size_t size)
 {
@@ -53,4 +53,28 @@ char	ft_isnum(char *s)
 		s++;
 	}
 	return (1);
+}
+
+int	ft_isflag(char *str)
+{
+	return (ft_strncmp(str, SIMP_ARG,
+			MAX(ft_strlen(str), ft_strlen(SIMP_ARG))) == 0
+		|| ft_strncmp(str, MEDI_ARG,
+			MAX(ft_strlen(str), ft_strlen(MEDI_ARG))) == 0
+		|| ft_strncmp(str, COMP_ARG,
+			MAX(ft_strlen(str), ft_strlen(COMP_ARG))) == 0
+		|| ft_strncmp(str, ADAP_ARG,
+			MAX(ft_strlen(str), ft_strlen(ADAP_ARG))) == 0
+		|| ft_strncmp(str, BENCH_ARG,
+			MAX(ft_strlen(str), ft_strlen(BENCH_ARG))) == 0);
+}
+
+size_t	ft_sqrt(size_t n)
+{
+	size_t	i;
+
+	i = 0;
+	while (i * i < n && i < n / 2)
+		i++;
+	return (i);
 }

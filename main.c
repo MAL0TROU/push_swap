@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/14 14:40:45 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/16 18:17:04 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,16 +45,19 @@ int	main(int argc, char *argv[])
 	char	**args;
 	size_t	args_count;
 	t_strategy	stg;
+	t_algo		algo;
 	int	bench;
+	double	disorder;
 
 	bench = 0;
 	stg = ADAPTIVE;
 	args_count = 0;
 	if (argc <= 1)
 		return (ft_put_error("Error\n"));
-	args = parse(&argv[1], argc - 1, &stg, &args_count, &bench);
+	args = parse(&argv[1], argc - 1, &stg, &args_count);
 	if (!args)
 		return (ft_put_error("Error\n"));
+	bench = get_bench_status(&argv[1], argc - 1);
 	a = to_stack(args);
 	if (!a || !is_valid_stack(a))
 	{
@@ -70,32 +73,26 @@ int	main(int argc, char *argv[])
 		return (ft_put_error("Error\n"));
 	}
 	ft_stack_init(b, &ops);
-	if (bench)
-		printf("bench enabled.\n");
-	list_printf(a, "a");
-	list_printf(b, "b");
-	if (stg == SIMPLE)
-	{
-		printf("simple sort %d:\n", stg);
-		simple_sort(a, b, &ops);
-		print_ops(&ops);
-	}
+	disorder = compute_disorder(a);
+	if (a->size <= 3)
+		sort_small_stack(a, &ops);
+	else if (stg == SIMPLE)
+		simple_sort(a, b, &ops, &algo);
 	else if (stg == MEDIUM)
-	{
-		printf("medium sort %d:\n", stg);
-		medium_sort(a, b, &ops);
-		print_ops(&ops);
-	}
+		medium_sort(a, b, &ops, &algo);
 	else if (stg == COMPLEX)
-	{
-		printf("complex sort %d:\n", stg);
-		complex_sort(a, b, &ops);
-		print_ops(&ops);
-	}
+		complex_sort(a, b, &ops, &algo);
 	else if (stg == ADAPTIVE)
-		printf("adaptive sort %d:\n", stg);
-	list_printf(a, "a");
-	list_printf(b, "b");
+	{
+		if (disorder < .2f)
+			simple_sort(a, b, &ops, &algo);
+		else if (disorder < .5f)
+			medium_sort(a, b, &ops, &algo);
+		else
+			complex_sort(a, b, &ops, &algo);
+	}
+	if (bench)
+		make_bench(disorder, stg, ops, algo);
 	ft_lstclear(a);
 	free(a);
 	ft_lstclear(b);

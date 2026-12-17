@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   defs.h                                             :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 16:31:18 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/16 18:13:26 by mhmichi          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef DEFS_H
 # define DEFS_H
 
@@ -5,6 +17,9 @@
 # include <limits.h>
 # include <stdlib.h>
 # include <stdio.h>
+
+# define MAX(a, b) (a > b) ? a : b
+# define MIN(a, b) (a < b) ? a : b
 
 # define SPACE ' '
 # define BENCH_ARG "--bench"
@@ -31,14 +46,24 @@ typedef struct s_ops
 {
 	size_t	sa;
 	size_t	sb;
+	size_t	ss;
 	size_t	pa;
 	size_t	pb;
 	size_t	ra;
 	size_t	rb;
+	size_t	rr;
 	size_t	rra;
 	size_t	rrb;
 	size_t	rrr;
+	size_t	total;
 }	t_ops;
+
+typedef enum e_algo
+{
+	SIMPLE_ALGO,
+	MEDIUM_ALGO,
+	COMPLEX_ALGO
+}	t_algo;
 
 typedef enum e_strategy
 {

@@ -3,6 +3,7 @@
 
 # include "defs.h"
 # include "parser.h"
+# include "bench.h"
 
 void	sa(t_stack *stack, t_ops *ops);
 void	sb(t_stack *stack, t_ops *ops);

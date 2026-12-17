@@ -1,4 +1,16 @@
-#include "utils.h"
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   stack_utils.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/16 11:28:45 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/16 12:33:47 by mhmichi          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "gen_utils.h"
 
 t_node	*ft_new_node(int value)
 {
@@ -97,27 +109,6 @@ void	list_printf(t_stack *stack, char *name)
 	while (1)
 	{
 		printf("%d ", current->val);
-		current = current->next;
-		if (current == stack->top)
-			break ;
-	}
-	printf("\n");
-}
-
-void	list_print_ranks(t_stack *stack, char *name)
-{
-	t_node	*current;
-
-	printf("%s: ", name);
-	if (!stack || !stack->top || !stack->size)
-	{
-		printf("\n");
-		return ;
-	}
-	current = stack->top;
-	while (1)
-	{
-		printf("%d ", current->rank);
 		current = current->next;
 		if (current == stack->top)
 			break ;

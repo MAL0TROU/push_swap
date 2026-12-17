@@ -6,70 +6,47 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:16:29 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/12 11:47:00 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/16 18:13:36 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "algos.h"
 
-static void	sort_small_stack(t_stack *s, t_ops *ops)
+static	void	get_min(t_stack *a, int *min, int *pos)
 {
-	size_t	min;
-	size_t	max;
+	size_t	i;
+	t_node	*curr;
 
-	if (s->size <= 3 && s->size)
+	i = 0;
+	*pos = 0;
+	*min = a->top->val;
+	curr = a->top;
+	while (i < a->size)
 	{
-		min = 0;
-		max = 0;
-		if (s->top->next->val > s->top->val || s->top->prev->val > s->top->val)
+		if (curr->val < *min)
 		{
-			if (s->top->next->val > s->top->prev->val)
-				max = 1;
-			else
-				max = 2;
+			*pos = i;
+			*min = curr->val;
 		}
-		if (s->top->next->val < s->top->val || s->top->prev->val < s->top->val)
-		{
-			if (s->top->next->val < s->top->prev->val)
-				min = 1;
-			else
-				min = 2;
-		}
-		if (max == 0)
-			ra(s, ops);
-		else if (max == 1)
-			rra(s, ops);
-		if (max == 2 && min == 1)
-			sa(s, ops);
+		i++;
+		curr = curr->next;
 	}
 }
 
-void	simple_sort(t_stack *a, t_stack *b, t_ops *ops)
+void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_algo *algo)
 {
 	t_node	*curr;
-	int	i;
-	int	min;
-	int	pos;
-	int	rot;
+	int		min;
+	size_t	pos;
+	size_t	rot;
 
+	*algo = SIMPLE_ALGO;
 	if (!a->top || a->size < 2)
 		return ;
 	while (a->size > 3)
 	{
-		i = 0;
 		pos = 0;
-		curr = a->top;
-		min = a->top->val;
-		while (i < a->size)
-		{
-			if (curr->val < min)
-			{
-				pos = i;
-				min = curr->val;
-			}
-			i++;
-			curr = curr->next;
-		}
+		get_min(a, &min, &pos);
 		rot = a->size - pos;
 		if (pos < a->size / 2)
 			while (pos--)
@@ -82,5 +59,5 @@ void	simple_sort(t_stack *a, t_stack *b, t_ops *ops)
 	}
 	sort_small_stack(a, ops);
 	while (b->size > 0)
-		pa(a, b ,ops);
+		pa(a, b, ops);
 }

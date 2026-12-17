@@ -13,8 +13,8 @@
 #ifndef PARSER_H
 # define PARSER_H
 
-# include "utils.h"
+# include "gen_utils.h"
 
-char	**parse(char **argv, int count, t_strategy *stg, int *size, int *bench);
+char	**parse(char **argv, int count, t_strategy *stg, int *size);
 
 #endif

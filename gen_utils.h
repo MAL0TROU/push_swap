@@ -1,22 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   utils.h                                            :+:      :+:    :+:   */
+/*   gen_utils.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:56:53 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/14 14:58:57 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/16 17:26:36 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef UTILS_H
-# define UTILS_H
+#ifndef GEN_UTILS_H
+# define GEN_UTILS_H
 
 # include "defs.h"
-
-# define MAX(a, b) (a > b) ? a : b
-# define MIN(a, b) (a < b) ? a : b
 
 t_node	*ft_new_node(int value);
 void    ft_lstadd_front(t_stack *stack, t_node *node);
@@ -30,5 +27,12 @@ char	is_valid_stack(t_stack *stack);
 t_stack *to_stack(char **strs);
 void	free_db(void **ptr, size_t size);
 int     get_nparts(char *s, char c);
+int     ft_isflag(char *str);
+size_t	ft_sqrt(size_t n);
+void	sort_small_stack(t_stack *s, t_ops *ops);
+void	*convert_to_stack(char **strs, t_stack *stack, size_t size);
+void	*convert_to_int(char **strs, size_t i, t_stack *stack);
+void	rank_elements(t_stack *s);
+double	compute_disorder(t_stack *a);
 
 #endif
