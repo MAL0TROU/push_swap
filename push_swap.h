@@ -4,6 +4,7 @@
 # include "defs.h"
 # include "parser.h"
 # include "bench.h"
+#include "gen_utils.h"
 
 void	sa(t_stack *stack, t_ops *ops);
 void	sb(t_stack *stack, t_ops *ops);

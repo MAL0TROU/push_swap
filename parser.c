@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:00:42 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/16 15:10:23 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/17 14:26:52 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,23 +36,26 @@ static int	get_flags(char **argv, int size, t_strategy *stg)
 	size_t		j;
 	size_t		part_index;
 	t_strategy	old_stg;
-	char		**parts;
+	char		**splited;
 
 	i = 0;
 	j = 0;
 	while (i < size)
 	{
-		parts = ft_split(argv[i], SPACE);
-		if (!parts)
+		splited = ft_split(argv[i], ' ');
+		if (!splited)
 			break ;
 		part_index = 0;
-		while (parts[part_index++])
+		while (splited[part_index])
 		{
-			if (ft_strncmp(parts[part_index - 1], "--", 2)
-				|| !ft_strncmp(parts[part_index - 1], BENCH_ARG,
-					MAX(ft_strlen(parts[part_index - 1]), ft_strlen(BENCH_ARG))))
+			if (ft_strncmp(splited[part_index], "--", 2)
+				|| !ft_strncmp(splited[part_index], BENCH_ARG,
+					MAX(ft_strlen(splited[part_index]), ft_strlen(BENCH_ARG))))
+			{
+				part_index++;
 				continue ;
-			*stg = extract_strategy(parts[part_index - 1]);
+			}
+			*stg = extract_strategy(splited[part_index]);
 			if (j > 0 && old_stg != *stg)
 			{
 				*stg = INVALID_STG;
@@ -60,8 +63,9 @@ static int	get_flags(char **argv, int size, t_strategy *stg)
 			}
 			old_stg = *stg;
 			j++;
+			part_index++;
 		}
-		free_db(parts, get_nparts(parts, SPACE));
+		free_db(splited, part_index);
 		i++;
 	}
 	return (j);
