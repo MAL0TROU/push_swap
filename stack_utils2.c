@@ -77,7 +77,10 @@ t_stack	*to_stack(char **strs)
 	stack->top = NULL;
 	stack->size = 0;
 	if (!convert_to_stack(strs, stack, i))
+	{
+		free(stack);
 		return (NULL);
+	}
 	rank_elements(stack);
 	return (stack);
 }

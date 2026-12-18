@@ -1,4 +1,4 @@
-SRC = ft_split.c ft_strlcpy.c gen_utils2.c medium.c push_op.c rotate_op.c stack_utils2.c swap_op.c bench.c ft_atoi.c ft_strchr.c ft_strlen.c gen_utils.c main.c	parser.c rrotate_op.c stack_utils3.c complex.c ft_isdigit.c ft_strdup.c ft_strncmp.c simple.c stack_utils.c
+SRC = ft_split.c ft_strlcpy.c gen_utils2.c medium.c push_op.c rotate_op.c stack_utils2.c swap_op.c bench.c ft_atoi.c ft_strchr.c ft_strlen.c gen_utils.c main.c	parser.c rrotate_op.c stack_utils3.c complex.c ft_isdigit.c ft_strdup.c ft_strncmp.c simple.c stack_utils.c ft_calloc.c ft_memset.c
 
 all:
 	cc $(SRC) -o push_swap -g

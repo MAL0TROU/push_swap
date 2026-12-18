@@ -65,7 +65,7 @@ static int	get_flags(char **argv, int size, t_strategy *stg)
 			j++;
 			part_index++;
 		}
-		free_db(splited, get_nparts(splited, SPACE));
+		free_db(splited, get_nparts(argv[i], SPACE));
 		i++;
 	}
 	return (j);
@@ -102,7 +102,7 @@ static char	**handle_parse(char **argv, int count, size_t size)
 	size_t	i;
 	size_t	j;
 
-	strs = (char **)malloc(sizeof(char *) * (size + 1));
+	strs = (char **)ft_calloc(sizeof(char *), size + 1);
 	if (!strs)
 		return (NULL);
 	j = 0;
