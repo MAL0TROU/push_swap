@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:27:44 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/16 14:24:17 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/18 14:07:34 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ void	sort_small_stack(t_stack *s, t_ops *ops)
 		ra(s, ops);
 	else if (max == 1)
 		rra(s, ops);
-	if (max == 2 && min == 1)
+	if ((max == 2 && min == 1) || (max == 1 && min == 0) || (max == 0 && min == 2))
 		sa(s, ops);
 }
 
@@ -62,7 +62,7 @@ void	list_print_ranks(t_stack *stack, char *name)
 	printf("\n");
 }
 
-void	*convert_to_int(char **strs, size_t i, t_stack *stack)
+int	convert_to_int(char **strs, size_t i, t_stack *stack)
 {
 	t_node	*node;
 
@@ -70,15 +70,15 @@ void	*convert_to_int(char **strs, size_t i, t_stack *stack)
 	if (!node)
 	{
 		ft_lstclear(stack);
-		return (NULL);
+		return (0);
 	}
 	node->val = ft_atoi(strs[i]);
 	node->rank = 0;
 	ft_lstadd_back(stack, node);
-	return ((void *)stack);
+	return (1);
 }
 
-void	*convert_to_stack(char **strs, t_stack *stack, size_t size)
+int	convert_to_stack(char **strs, t_stack *stack, size_t size)
 {
 	size_t	i;
 
@@ -88,14 +88,15 @@ void	*convert_to_stack(char **strs, t_stack *stack, size_t size)
 		if (!ft_isnum(strs[i]))
 		{
 			ft_lstclear(stack);
-			return (NULL);
+			return (0);
 		}
 		if (!convert_to_int(strs, i, stack))
-			return (NULL);
+			return (0);
 		i++;
 	}
 	if (!convert_to_int(strs, i, stack))
-		return (NULL);
+		return (0);
+	return (1);
 }
 
 void	rank_elements(t_stack *s)

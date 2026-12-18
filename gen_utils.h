@@ -30,8 +30,8 @@ int     get_nparts(char *s, char c);
 int     ft_isflag(char *str);
 size_t	ft_sqrt(size_t n);
 void	sort_small_stack(t_stack *s, t_ops *ops);
-void	*convert_to_stack(char **strs, t_stack *stack, size_t size);
-void	*convert_to_int(char **strs, size_t i, t_stack *stack);
+int     convert_to_stack(char **strs, t_stack *stack, size_t size);
+int     convert_to_int(char **strs, size_t i, t_stack *stack);
 void	rank_elements(t_stack *s);
 double	compute_disorder(t_stack *a);
 

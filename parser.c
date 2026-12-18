@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:00:42 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/17 14:26:52 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/17 16:23:22 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,7 +42,7 @@ static int	get_flags(char **argv, int size, t_strategy *stg)
 	j = 0;
 	while (i < size)
 	{
-		splited = ft_split(argv[i], ' ');
+		splited = ft_split(argv[i], SPACE);
 		if (!splited)
 			break ;
 		part_index = 0;
@@ -65,14 +65,14 @@ static int	get_flags(char **argv, int size, t_strategy *stg)
 			j++;
 			part_index++;
 		}
-		free_db(splited, part_index);
+		free_db(splited, get_nparts(splited, SPACE));
 		i++;
 	}
 	return (j);
 }
 
-static void	*process_part(char *argv_i, char **parts,
-			char **strs, size_t *strs_size)
+static int	process_part(char *argv_i, char **parts,
+			char **strs, size_t *curr_i)
 {
 	size_t	part_index;
 
@@ -84,21 +84,15 @@ static void	*process_part(char *argv_i, char **parts,
 			continue ;
 		else if (!ft_isnum(parts[part_index - 1])
 			&& !ft_isflag(parts[part_index - 1]))
+			return (0);
+		strs[(*curr_i)++] = ft_strdup(parts[part_index - 1]);
+		if (!strs[*curr_i - 1])
 		{
-			free_db(parts, get_nparts(argv_i, SPACE));
-			free_db(strs, *strs_size);
-			return (NULL);
-		}
-		strs[(*strs_size)++] = ft_strdup(parts[part_index - 1]);
-		if (!strs[*strs_size - 1])
-		{
-			free_db(parts, get_nparts(argv_i, SPACE));
-			free_db(strs, *strs_size - 1);
-			return (NULL);
+			*curr_i -= 1;
+			return (0);
 		}
 	}
-	free_db((void **)parts, part_index - 1);
-	return ((void *)argv_i);
+	return (1);
 }
 
 static char	**handle_parse(char **argv, int count, size_t size)
@@ -111,18 +105,23 @@ static char	**handle_parse(char **argv, int count, size_t size)
 	strs = (char **)malloc(sizeof(char *) * (size + 1));
 	if (!strs)
 		return (NULL);
-	size = 0;
+	j = 0;
 	i = 0;
 	while (i < count)
 	{
 		parts = ft_split(argv[i], SPACE);
 		if (!parts)
 		{
-			free_db(strs, size);
+			free_db(strs, size + 1);
 			return (NULL);
 		}
-		if (!process_part(argv[i], parts, strs, &size))
+		if (!process_part(argv[i], parts, strs, &j))
+		{
+			free_db(parts, get_nparts(argv[i], SPACE));
+			free_db(strs, j + 1);
 			return (NULL);
+		}
+		free_db(parts, get_nparts(argv[i], SPACE));
 		i++;
 	}
 	strs[size] = NULL;

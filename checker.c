@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:40:18 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/17 14:05:14 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/17 15:37:25 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -95,5 +95,4 @@ int	main(int argc, char *argv[])
 	if (!is_valid_stack(c))
 		return 1;
 	ft_checker(c, &b, &ops);
-	ft_lstclear(c);
 }

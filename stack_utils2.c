@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:28:37 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/17 12:04:34 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/17 17:24:49 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,6 +75,7 @@ t_stack	*to_stack(char **strs)
 	if (!stack)
 		return (NULL);
 	stack->top = NULL;
+	stack->size = 0;
 	if (!convert_to_stack(strs, stack, i))
 		return (NULL);
 	rank_elements(stack);
