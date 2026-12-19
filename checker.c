@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:40:18 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/19 15:46:21 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/19 16:25:03 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,18 +70,20 @@ void	ft_checker(t_stack *a, t_stack *b, t_ops *ops)
 	ret = get_next_line(0);
 	while (ret)
 	{
-		temp = joined;
-		joined = ft_strjoin(joined, ret);
-		if (!joined)
+		temp = ft_strjoin(joined, ret);
+		if (!temp)
 		{
-			free(temp);
+			free(joined);
 			free(ret);
 			return ;
 		}
+		free(joined);
+		joined = temp;
 		free(ret);
 		ret = get_next_line(0);
 	}
 	char **splited = ft_split(joined, '\n');
+	free(joined);
 	while (splited[i])
 	{
 		if (!ft_strncmp("pa", splited[i], 3))

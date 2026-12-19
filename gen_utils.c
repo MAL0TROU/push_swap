@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:52:40 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 11:27:53 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 16:35:16 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ void	free_db(void **ptr)
 	i = 0;
 	while (ptr[i])
 		free(ptr[i++]);
-	free(ptr[i]);
 	free(ptr);
 }
 
