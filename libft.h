@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/15 19:31:04 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/11/04 09:32:52 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 11:20:59 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include <stdlib.h>
 # include <unistd.h>
+# include <limits.h>
 
 typedef struct s_list
 {
@@ -44,7 +45,7 @@ int				ft_strncmp(const char *s1, const char *s2, size_t n);
 char			*ft_strrchr(const char *str, int c);
 char			*ft_strnstr(const char *big, const char *little, size_t len);
 void			*ft_calloc(size_t nmemb, size_t size);
-int				ft_atoi(const char *nptr);
+int				ft_atoi(const char *nptr, int *flag);
 
 char			*ft_strjoin(char const *s1, char const *s2);
 char			*ft_itoa(int n);

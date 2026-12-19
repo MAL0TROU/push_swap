@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 21:02:18 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/18 21:12:13 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 11:36:20 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,11 +26,11 @@ int	parse_bench(char ***args)
 	int	bench;
 
 	i = 0;
-	j = 0;
 	bench = 0;
-	while (args[i])
+	while (args[i++])
 	{
-		while (args[i++][j++])
+		j = 0;
+		while (args[i- 1][j++])
 		{
 			if (!is_bench(args[i - 1][j - 1]))
 				continue ;

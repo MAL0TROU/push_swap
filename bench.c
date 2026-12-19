@@ -6,46 +6,12 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:30:37 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/16 20:03:32 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 10:33:06 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bench.h"
 #include "gen_utils.h"
-
-int	get_bench_status(char **argv, int count)
-{
-	int	i;
-	int	ret;
-	int	part_index;
-	char	**parts;
-	
-	if (!argv || !argv[0] || count <= 0)
-		return (0);
-	ret = 0;
-	i = 0;
-	while (i < count)
-	{
-		parts = ft_split(argv[i], SPACE);
-		if (!parts)
-			break ;
-		part_index = 0;
-		while (parts[part_index])
-		{
-			if (!ft_strncmp(parts[part_index], BENCH_ARG,
-					MAX(ft_strlen(parts[part_index]), ft_strlen(BENCH_ARG))))
-			{
-				if (ret)
-					return (0);
-				ret = 1;
-			}
-			part_index++;
-		}
-		free_db(parts, part_index);
-		i++;
-	}
-	return (ret);
-}
 
 void	make_bench(double disorder, t_strategy stg, t_ops ops, t_algo algo)
 {

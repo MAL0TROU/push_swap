@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:56:53 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/18 21:21:06 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 11:21:48 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,12 +25,12 @@ void	ft_lstclear(t_stack *stack);
 void	ft_stack_init(t_stack *stack_a, t_ops *ops);
 char	is_valid_stack(t_stack *stack);
 t_stack *to_stack(char **strs);
-void	free_tr(void ***ptr, size_t size);
-void	free_db(void **ptr, size_t size);
+void	free_tr(void ***ptr);
+void	free_db(void **ptr);
 int     get_nparts(char *s, char c);
 int     ft_isflag(char *str);
 char	ft_isnum(char *s);
-int		ft_atoi(const char *nptr);
+int		ft_atoi(const char *nptr, int *flag);
 int		ft_isdigit(int c);
 char	**ft_split(char const *s, char c);
 char	*ft_strdup(const char *s);

@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 15:56:04 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/14 14:42:28 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 10:32:11 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,9 @@
 
 # include "gen_utils.h"
 
-char	**parse(char **argv, int count, t_strategy *stg, size_t *size);
+char	**parse_nums(char ***args);
+t_strategy	parse_strategy(char ***args);
+int	parse_bench(char ***args);
+int	is_bench(char *arg);
 
 #endif

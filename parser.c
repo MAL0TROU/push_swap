@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:00:42 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/18 21:13:42 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 11:38:27 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,15 +39,15 @@ t_strategy	parse_strategy(char ***args)
 	t_strategy	old_stg;
 
 	i = 0;
-	j = 0;
 	k = 0;
-	while (args[i])
+	stg = ADAPTIVE;
+	while (args[i++])
 	{
-		while (args[i++][j++])
+		j = 0;
+		while (args[i - 1][j++])
 		{
 			if (ft_strncmp(args[i - 1][j - 1], "--", 2)
-				|| !ft_strncmp(args[i - 1][j - 1], BENCH_ARG,
-					MAX(ft_strlen(args[i - 1][j - 1]), ft_strlen(BENCH_ARG))))
+				|| is_bench(args[i - 1][j - 1]))
 				continue ;
 			stg = extract_strategy(args[i - 1][j - 1]);
 			if (k > 0 && old_stg != stg)
@@ -70,18 +70,20 @@ static char	**extract_nums(char ***args, size_t n_count)
 	if (!numbers)
 		return (NULL);
 	i = 0;
-	j = 0;
 	index = 0;
-	while (args[i])
+	while (args[i++])
 	{
-		while (args[i++][j++])
+		j = 0;
+		while (args[i - 1][j++])
 		{
 			if (ft_isnum(args[i - 1][j - 1]))
 			{
 				numbers[index++] = ft_strdup(args[i - 1][j - 1]);
 				if (!numbers[index - 1])
 				{
-					free_db((void **)numbers, n_count + 1);
+					while (--index)
+						free(numbers[index - 1]);
+					free(numbers);
 					return (NULL);
 				}
 			}
@@ -92,28 +94,26 @@ static char	**extract_nums(char ***args, size_t n_count)
 
 }
 
-char	**parse_nums(char ***args, size_t *nums_count)
+char	**parse_nums(char ***args)
 {
-	size_t	args_count;
+	size_t	count;
 	size_t	i;
 	size_t	j;
 
 	if (!args)
 		return (NULL);
 	i = 0;
-	j = 0;
-	args_count = 0;
-	flags_counter = 0;
-	while (args[i])
+	count = 0;
+	while (args[i++])
 	{
-		while (args[i++][j++])
+		j = 0;
+		while (args[i - 1][j++])
 		{
-			args_count++;
 			if (ft_isnum(args[i - 1][j - 1]))
-				(*nums_count)++;
+				count++;
 			else if (!ft_isflag(args[i - 1][j - 1]))
 				return (NULL);
 		}
 	}
-	return (extract_nums(args, *nums_count));
+	return (extract_nums(args, count));
 }

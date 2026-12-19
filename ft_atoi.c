@@ -6,12 +6,11 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 17:05:14 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/11/04 09:32:31 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 11:04:40 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-#include "stdlib.h"
 
 int	ft_overflow_check(long res, char c)
 {
