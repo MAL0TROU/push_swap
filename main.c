@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 12:35:53 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 13:32:21 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,14 +20,6 @@ static void	ft_print_stack_top(t_stack *stack)
 	if (!stack->top)
 		return ;
 	printf("Top -> %d\n", stack->top->val);
-}
-
-static int	ft_put_error(char *err)
-{
-	if (!err)
-		return (-1);
-	write(2, err, ft_strlen(err));
-	return (-1);
 }
 
 static char	***split_args(int argc, char **argv)
@@ -87,6 +79,20 @@ void	sort(t_strategy stg, t_stack *a, t_stack *b, t_ops *ops, t_algo *algo)
 	}
 }
 
+void	clean_up(t_stack *a, t_stack *b, char **nums, char ***args)
+{
+	ft_lstclear(a);
+	ft_lstclear(b);
+	free_db(nums);
+	free_tr(args);
+}
+
+int	clean_up_err(t_stack *a, t_stack *b, char **nums, char **args)
+{
+	clean_up(a, b, nums, args);
+	return (ft_dprintf(2, "Error\n"));
+}
+
 int	main(int argc, char *argv[])
 {
 	t_stack	*a;
@@ -99,56 +105,37 @@ int	main(int argc, char *argv[])
 	int	bench;
 	double	disorder;
 
+	a = NULL;
+	b = NULL;
+	nums = NULL;
+	args = NULL;
 	bench = 0;
 	stg = ADAPTIVE;
 	if (argc <= 1)
-		return (ft_put_error("Error\n"));
+		return (clean_up_err(a, b, nums, args));
 	args = split_args(argc - 1, &argv[1]);
 	if (!args)
-		return (ft_put_error("Error\n"));
+		return (clean_up_err(a, b, nums, args));
 	stg = parse_strategy(args);
 	if (stg == INVALID_STG)
-	{
-		free_tr(args);
-		return (ft_put_error("Error\n"));
-	}
+		return (clean_up_err(a, b, nums, args));
 	nums = parse_nums(args);
 	if (!nums)
-	{
-		free_tr(args);
-		return (ft_put_error("Error\n"));
-	}
+		return (clean_up_err(a, b, nums, args));
 	bench = parse_bench(args);
 	if (bench == -1)
-	{
-		free_db(nums);
-		free_tr(args);
-		return (ft_put_error("Error\n"));
-	}
+		return (clean_up_err(a, b, nums, args));
 	a = to_stack(nums);
 	if (!a || !is_valid_stack(a))
-	{
-		ft_lstclear(a);
-		free_db(nums);
-		free_tr(args);
-		return (ft_put_error("Error\n"));
-	}
+		return (clean_up_err(a, b, nums, args));
 	b = malloc(sizeof(t_stack));
 	if (!b)
-	{
-		ft_lstclear(a);
-		free_db(nums);
-		free_tr(args);
-		return (ft_put_error("Error\n"));
-	}
+		return (clean_up_err(a, b, nums, args));
 	ft_stack_init(b, &ops);
 	disorder = compute_disorder(a);
 	sort(stg, a, b, &ops, &algo);
 	if (bench)
 		make_bench(disorder, stg, ops, algo);
-	ft_lstclear(a);
-	ft_lstclear(b);
-	free_db(nums);
-	free_tr(args);
+	clean_up(a, b, nums, args);
 	return (0);
 }
