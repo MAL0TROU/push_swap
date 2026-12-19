@@ -6,11 +6,18 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:00:42 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 11:38:27 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 15:16:10 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
+
+int	is_bench(char *arg)
+{
+	if (!arg)
+		return (0);
+	return (!ft_strncmp(arg, BENCH_ARG, MAX(ft_strlen(arg), ft_strlen(BENCH_ARG))));
+}
 
 static t_strategy	extract_strategy(char *str)
 {

@@ -6,12 +6,38 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:40:18 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/17 14:05:14 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/19 15:46:21 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "get_next_line.h"
+#include "gen_utils.h"
+
+static char	***split_args(int argc, char **argv)
+{
+	char	***args;
+	size_t	i;
+
+	args = (char ***)malloc(sizeof(char **) * (size_t)argc + 1);
+	if (!args)
+		return (NULL);
+	i = 0;
+	while (i < argc)
+	{
+		args[i] = ft_split(argv[i], SPACE);
+		if (!args[i])
+		{
+			while (i)
+				free_db((void **)args[--i]);
+			free((void ***)args);
+			return (NULL);
+		}
+		i++;
+	}
+	args[i] = NULL;
+	return (args);
+}
 
 int	is_sorted(t_stack *a)
 {
@@ -38,12 +64,20 @@ int	is_sorted(t_stack *a)
 void	ft_checker(t_stack *a, t_stack *b, t_ops *ops)
 {
 	int	i = 0;
+	char	*temp;
 	char	*joined = NULL;
 	char	*ret;
 	ret = get_next_line(0);
 	while (ret)
 	{
+		temp = joined;
 		joined = ft_strjoin(joined, ret);
+		if (!joined)
+		{
+			free(temp);
+			free(ret);
+			return ;
+		}
 		free(ret);
 		ret = get_next_line(0);
 	}
@@ -91,17 +125,41 @@ void	ft_checker(t_stack *a, t_stack *b, t_ops *ops)
 
 int	main(int argc, char *argv[])
 {
-	t_stack a;
-	t_stack b;
-	t_stack	*c;
+	t_stack *a;
+	t_stack *b;
 	t_ops ops;
+	char ***args;
 	t_strategy stg;
 	stg = ADAPTIVE;
 	size_t args_count = 0;
-	ft_stack_init(&b, &ops);
-	c = to_stack(parse(&argv[1], argc - 1, &stg, &args_count));
-	if (!is_valid_stack(c))
-		return 1;
-	ft_checker(c, &b, &ops);
-	ft_lstclear(c);
+	args = split_args(argc - 1, &argv[1]);
+	if (!args)
+		return (1);
+	b = (t_stack *)malloc(sizeof(t_stack));
+	if (!b)
+	{
+		free_tr((void ***)args);
+		return (1);
+	}
+	ft_stack_init(b, &ops);
+	char **nums = parse_nums(args);
+	if (!nums)
+	{
+		free_tr((void ***)args);
+		return (1);
+	}
+	a = to_stack(nums);
+	if (!a || !is_valid_stack(a))
+	{
+		ft_lstclear(a);
+		ft_lstclear(b);
+		free_db((void **)nums);
+		free_tr((void ***)args);
+		return (1);
+	}
+	ft_checker(a, b, &ops);
+	ft_lstclear(a);
+	ft_lstclear(b);
+	free_db((void **)nums);
+	free_tr((void ***)args);
 }

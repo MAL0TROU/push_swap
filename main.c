@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 13:32:21 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/19 15:14:14 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,8 @@ static char	***split_args(int argc, char **argv)
 		if (!args[i])
 		{
 			while (i)
-				free_db(args[--i]);
-			free(args);
+				free_db((void **)args[--i]);
+			free((void ***)args);
 			return (NULL);
 		}
 		i++;
@@ -83,11 +83,11 @@ void	clean_up(t_stack *a, t_stack *b, char **nums, char ***args)
 {
 	ft_lstclear(a);
 	ft_lstclear(b);
-	free_db(nums);
-	free_tr(args);
+	free_db((void **)nums);
+	free_tr((void ***)args);
 }
 
-int	clean_up_err(t_stack *a, t_stack *b, char **nums, char **args)
+int	clean_up_err(t_stack *a, t_stack *b, char **nums, char ***args)
 {
 	clean_up(a, b, nums, args);
 	return (ft_dprintf(2, "Error\n"));
