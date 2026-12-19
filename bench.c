@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "bench.h"
+#include "gen_utils.h"
 
 int	get_bench_status(char **argv, int count)
 {
@@ -40,7 +41,7 @@ int	get_bench_status(char **argv, int count)
 			}
 			part_index++;
 		}
-		free_db(parts, get_nparts(parts, SPACE));
+		free_db(parts, part_index);
 		i++;
 	}
 	return (ret);

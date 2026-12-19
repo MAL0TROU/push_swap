@@ -6,11 +6,12 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:40:18 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/17 15:37:25 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/17 14:05:14 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include "get_next_line.h"
 
 int	is_sorted(t_stack *a)
 {
@@ -50,9 +51,9 @@ void	ft_checker(t_stack *a, t_stack *b, t_ops *ops)
 	while (splited[i])
 	{
 		if (!ft_strncmp("pa", splited[i], 3))
-			pa(a, b, &ops);
+			pa(a, b, ops);
 		else if (!ft_strncmp("pb", splited[i], 3))
-			pb(b, a, &ops);
+			pb(b, a, ops);
 		else if (!ft_strncmp("ra", splited[i], 3))
 			ra(a, ops);
 		else if (!ft_strncmp("rb", splited[i], 3))
@@ -70,7 +71,14 @@ void	ft_checker(t_stack *a, t_stack *b, t_ops *ops)
 		else if (!ft_strncmp("sb", splited[i], 3))
 			sb(b, ops);
 		else if (!ft_strncmp("ss", splited[i], 3))
-			ss(a, b, &ops);
+			ss(a, b, ops);
+		else
+		{
+			write(1, "ERROR\n", 7);
+			free(splited[i]);
+			free(splited);
+			return ;
+		}
 		free(splited[i]);
 		i++;
 	}
@@ -95,4 +103,5 @@ int	main(int argc, char *argv[])
 	if (!is_valid_stack(c))
 		return 1;
 	ft_checker(c, &b, &ops);
+	ft_lstclear(c);
 }

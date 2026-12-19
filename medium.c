@@ -40,7 +40,7 @@ static void	push_chunks(t_stack *a, t_stack *b, t_ops *ops)
 	}
 }
 
-static void	get_max(t_stack *b, int *max, int *pos)
+static void	get_max(t_stack *b, int *max, size_t *pos)
 {
 	size_t	i;
 	t_node	*curr;

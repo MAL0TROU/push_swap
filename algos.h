@@ -13,8 +13,7 @@
 #ifndef ALGOS_H
 # define ALGOS_H
 
-# include "defs.h"
-# include "gen_utils.h"
+# include "push_swap.h"
 
 void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_algo *algo);
 void	medium_sort(t_stack *a, t_stack *b, t_ops *ops, t_algo *algo);

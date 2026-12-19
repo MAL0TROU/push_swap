@@ -6,11 +6,12 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/18 14:01:54 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/18 21:20:51 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
+#include "algos.h"
 
 static void	ft_print_stack_top(t_stack *stack)
 {
@@ -29,6 +30,29 @@ static int	ft_put_error(char *err)
 	return (-1);
 }
 
+static char	***split_args(int argc, char **argv)
+{
+	char	***args;
+	size_t	i;
+
+	args = (char ***)ft_calloc(sizeof(char **), (size_t)argc + 1);
+	if (!args)
+		return (NULL);
+	i = 0;
+	while (i < argc)
+	{
+		args[i] = ft_split(argv[i], SPACE);
+		if (!args[i])
+		{
+			free_db(args[i], get_nparts(argv[i], SPACE));
+			return (NULL);
+		}
+		i++;
+	}
+	args[i] = NULL;
+	return (args);
+}
+
 void	print_ops(t_ops *ops)
 {
 	size_t	total;
@@ -42,8 +66,9 @@ int	main(int argc, char *argv[])
 	t_stack	*a;
 	t_stack	*b;
 	t_ops	ops;
-	char	**args;
-	size_t	args_count;
+	char	**nums;
+	char	***args;
+	size_t	nums_count;
 	t_strategy	stg;
 	t_algo		algo;
 	int	bench;
@@ -51,25 +76,39 @@ int	main(int argc, char *argv[])
 
 	bench = 0;
 	stg = ADAPTIVE;
-	args_count = 0;
+	nums_count = 0;
 	if (argc <= 1)
 		return (ft_put_error("Error\n"));
-	args = parse(&argv[1], argc - 1, &stg, &args_count);
+	args = split_args(argc - 1, &argv[1]);
 	if (!args)
 		return (ft_put_error("Error\n"));
-	bench = get_bench_status(&argv[1], argc - 1);
-	a = to_stack(args);
+	stg = parse_strategy(args);
+	if (stg == INVALID_STG)
+	{
+		free_tr(args, argc - 1);
+		return (ft_put_error("Error\n"));
+	}
+	nums = parse_nums(args, &nums_count);
+	if (!nums)
+	{
+		free_tr(args, argc - 1);
+		return (ft_put_error("Error\n"));
+	}
+	bench = parse_bench(args);
+	a = to_stack(nums);
 	if (!a || !is_valid_stack(a))
 	{
-		free_db(args, args_count);
+		ft_lstclear(a);
+		free_tr(args, argc - 1);
+		free_db(nums, nums_count);
 		return (ft_put_error("Error\n"));
 	}
 	b = malloc(sizeof(t_stack));
 	if (!b)
 	{
 		ft_lstclear(a);
-		free(a);
-		free_db(args, args_count);
+		free_tr(args, argc - 1);
+		free_db(nums, nums_count);
 		return (ft_put_error("Error\n"));
 	}
 	ft_stack_init(b, &ops);
@@ -94,9 +133,8 @@ int	main(int argc, char *argv[])
 	if (bench)
 		make_bench(disorder, stg, ops, algo);
 	ft_lstclear(a);
-	free(a);
 	ft_lstclear(b);
-	free(b);
-	free_db(args, args_count);
+	free_db(nums, nums_count);
+	free_tr(args, argc - 1);
 	return (0);
 }

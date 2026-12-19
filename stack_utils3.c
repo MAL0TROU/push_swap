@@ -6,11 +6,12 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:27:44 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/18 14:07:34 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/18 14:58:45 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "gen_utils.h"
+#include "push_swap.h"
 
 void	sort_small_stack(t_stack *s, t_ops *ops)
 {
@@ -37,7 +38,7 @@ void	sort_small_stack(t_stack *s, t_ops *ops)
 		ra(s, ops);
 	else if (max == 1)
 		rra(s, ops);
-	if ((max == 2 && min == 1) || (max == 1 && min == 0) || (max == 0 && min == 2))
+	if (max == 2 && min == 1 || max == 1 && min == 0 || max == 0 && min == 2)
 		sa(s, ops);
 }
 
@@ -64,15 +65,19 @@ void	list_print_ranks(t_stack *stack, char *name)
 
 int	convert_to_int(char **strs, size_t i, t_stack *stack)
 {
+	int		flag;
 	t_node	*node;
 
+	flag = 0;
 	node = malloc(sizeof(t_node));
 	if (!node)
+		return (0);
+	node->val = ft_atoi(strs[i], &flag);
+	if (flag)
 	{
-		ft_lstclear(stack);
+		free(node);
 		return (0);
 	}
-	node->val = ft_atoi(strs[i]);
 	node->rank = 0;
 	ft_lstadd_back(stack, node);
 	return (1);

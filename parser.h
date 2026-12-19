@@ -15,6 +15,6 @@
 
 # include "gen_utils.h"
 
-char	**parse(char **argv, int count, t_strategy *stg, int *size);
+char	**parse(char **argv, int count, t_strategy *stg, size_t *size);
 
 #endif

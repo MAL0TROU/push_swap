@@ -12,7 +12,7 @@
 
 #include "algos.h"
 
-static	void	get_min(t_stack *a, int *min, int *pos)
+static	void	get_min(t_stack *a, int *min, size_t *pos)
 {
 	size_t	i;
 	t_node	*curr;

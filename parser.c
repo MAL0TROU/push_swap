@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:00:42 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/17 16:23:22 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/18 21:13:42 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,119 +30,90 @@ static t_strategy	extract_strategy(char *str)
 		return (INVALID_STG);
 }
 
-static int	get_flags(char **argv, int size, t_strategy *stg)
+t_strategy	parse_strategy(char ***args)
 {
 	size_t		i;
 	size_t		j;
-	size_t		part_index;
+	size_t		k;
+	t_strategy	stg;
 	t_strategy	old_stg;
-	char		**splited;
 
 	i = 0;
 	j = 0;
-	while (i < size)
+	k = 0;
+	while (args[i])
 	{
-		splited = ft_split(argv[i], SPACE);
-		if (!splited)
-			break ;
-		part_index = 0;
-		while (splited[part_index])
+		while (args[i++][j++])
 		{
-			if (ft_strncmp(splited[part_index], "--", 2)
-				|| !ft_strncmp(splited[part_index], BENCH_ARG,
-					MAX(ft_strlen(splited[part_index]), ft_strlen(BENCH_ARG))))
-			{
-				part_index++;
+			if (ft_strncmp(args[i - 1][j - 1], "--", 2)
+				|| !ft_strncmp(args[i - 1][j - 1], BENCH_ARG,
+					MAX(ft_strlen(args[i - 1][j - 1]), ft_strlen(BENCH_ARG))))
 				continue ;
-			}
-			*stg = extract_strategy(splited[part_index]);
-			if (j > 0 && old_stg != *stg)
-			{
-				*stg = INVALID_STG;
-				break ;
-			}
-			old_stg = *stg;
-			j++;
-			part_index++;
-		}
-		free_db(splited, get_nparts(argv[i], SPACE));
-		i++;
-	}
-	return (j);
-}
-
-static int	process_part(char *argv_i, char **parts,
-			char **strs, size_t *curr_i)
-{
-	size_t	part_index;
-
-	part_index = 0;
-	while (parts[part_index++])
-	{
-		if (!ft_isnum(parts[part_index - 1])
-			&& ft_isflag(parts[part_index - 1]))
-			continue ;
-		else if (!ft_isnum(parts[part_index - 1])
-			&& !ft_isflag(parts[part_index - 1]))
-			return (0);
-		strs[(*curr_i)++] = ft_strdup(parts[part_index - 1]);
-		if (!strs[*curr_i - 1])
-		{
-			*curr_i -= 1;
-			return (0);
+			stg = extract_strategy(args[i - 1][j - 1]);
+			if (k > 0 && old_stg != stg)
+				return (INVALID_STG);
+			old_stg = stg;
+			k++;
 		}
 	}
-	return (1);
+	return (stg);
 }
 
-static char	**handle_parse(char **argv, int count, size_t size)
+static char	**extract_nums(char ***args, size_t n_count)
 {
-	char	**strs;
-	char	**parts;
+	char **numbers;
 	size_t	i;
 	size_t	j;
+	size_t	index;
 
-	strs = (char **)ft_calloc(sizeof(char *), size + 1);
-	if (!strs)
+	numbers = (char **)malloc(sizeof(char *) * (n_count + 1));
+	if (!numbers)
 		return (NULL);
+	i = 0;
 	j = 0;
-	i = 0;
-	while (i < count)
+	index = 0;
+	while (args[i])
 	{
-		parts = ft_split(argv[i], SPACE);
-		if (!parts)
+		while (args[i++][j++])
 		{
-			free_db(strs, size + 1);
-			return (NULL);
+			if (ft_isnum(args[i - 1][j - 1]))
+			{
+				numbers[index++] = ft_strdup(args[i - 1][j - 1]);
+				if (!numbers[index - 1])
+				{
+					free_db((void **)numbers, n_count + 1);
+					return (NULL);
+				}
+			}
 		}
-		if (!process_part(argv[i], parts, strs, &j))
-		{
-			free_db(parts, get_nparts(argv[i], SPACE));
-			free_db(strs, j + 1);
-			return (NULL);
-		}
-		free_db(parts, get_nparts(argv[i], SPACE));
-		i++;
 	}
-	strs[size] = NULL;
-	return (strs);
+	numbers[index] = NULL;
+	return (numbers);
+
 }
 
-char	**parse(char **argv, int count, t_strategy *stg, int *size)
+char	**parse_nums(char ***args, size_t *nums_count)
 {
-	char	**parts;
+	size_t	args_count;
 	size_t	i;
 	size_t	j;
 
-	if (!argv || count <= 0)
+	if (!args)
 		return (NULL);
 	i = 0;
-	*size = 0;
-	while (i < count)
-		*size += get_nparts(argv[i++], SPACE);
-	j = get_flags(argv, count, stg);
-	if (*stg == INVALID_STG)
-		return (NULL);
-	(*size) -= j;
-	return (handle_parse(argv, count, *size));
+	j = 0;
+	args_count = 0;
+	flags_counter = 0;
+	while (args[i])
+	{
+		while (args[i++][j++])
+		{
+			args_count++;
+			if (ft_isnum(args[i - 1][j - 1]))
+				(*nums_count)++;
+			else if (!ft_isflag(args[i - 1][j - 1]))
+				return (NULL);
+		}
+	}
+	return (extract_nums(args, *nums_count));
 }

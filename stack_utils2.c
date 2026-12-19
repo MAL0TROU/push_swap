@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:28:37 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/17 17:24:49 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/18 16:15:36 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ void	ft_lstclear(t_stack *stack)
 {
 	t_node	*current;
 
-	if (!stack->top)
+	if (!stack)
 		return ;
 	while (stack->top)
 	{
@@ -24,6 +24,7 @@ void	ft_lstclear(t_stack *stack)
 		ft_lst_rmv(stack, current);
 		free(current);
 	}
+	free(stack);
 }
 
 void	ft_stack_init(t_stack *stack_a, t_ops *ops)
@@ -77,10 +78,7 @@ t_stack	*to_stack(char **strs)
 	stack->top = NULL;
 	stack->size = 0;
 	if (!convert_to_stack(strs, stack, i))
-	{
-		free(stack);
 		return (NULL);
-	}
 	rank_elements(stack);
 	return (stack);
 }

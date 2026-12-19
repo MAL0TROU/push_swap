@@ -1,28 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_calloc.c                                        :+:      :+:    :+:   */
+/*   push_op_bonus.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/13 17:46:41 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/10/30 14:17:49 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/16 11:46:49 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/17 14:26:52 by codex            ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "gen_utils.h"
 
-void	*ft_calloc(size_t nmemb, size_t size)
+void	pa(t_stack *stack_a, t_stack *stack_b)
 {
-	void	*ptr;
+	t_node	*tmp;
 
-	if (nmemb == 0 || size == 0)
-		return (malloc(1));
-	if (nmemb > (size_t)-1 / size)
-		return (NULL);
-	ptr = malloc(nmemb * size);
-	if (!ptr)
-		return (NULL);
-	ft_memset(ptr, 0, nmemb * size);
-	return (ptr);
+	if (stack_b->size == 0)
+		return ;
+	tmp = stack_b->top;
+	ft_lst_rmv(stack_b, stack_b->top);
+	ft_lstadd_front(stack_a, tmp);
+}
+
+void	pb(t_stack *stack_b, t_stack *stack_a)
+{
+	t_node	*tmp;
+
+	if (stack_a->size == 0)
+		return ;
+	tmp = stack_a->top;
+	ft_lst_rmv(stack_a, stack_a->top);
+	ft_lstadd_front(stack_b, tmp);
 }

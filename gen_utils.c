@@ -6,16 +6,31 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:52:40 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/16 12:34:23 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/18 21:26:11 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "gen_utils.h"
 
-void	free_db(void **ptr, size_t size)
+void	free_tr(void ***ptr)
 {
-	while (size > 0)
-		free(ptr[--size]);
+	size_t	i;
+	
+	i = 0;
+	while (ptr[i])
+		free_db(ptr[i++]);
+	free_db(ptr[i]);
+	free(ptr);
+}
+
+void	free_db(void **ptr)
+{
+	size_t	i;
+
+	i = 0;
+	while (ptr[i])
+		free(ptr[i++]);
+	free(ptr[i]);
 	free(ptr);
 }
 

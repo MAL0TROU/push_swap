@@ -1,28 +1,44 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_memset.c                                        :+:      :+:    :+:   */
+/*   parser2.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/12 11:38:12 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/10/28 13:13:23 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/18 21:02:18 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/18 21:12:13 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "parser.h"
 
-void	*ft_memset(void *s, int c, size_t n)
+int	is_bench(char *arg)
 {
-	size_t			i;
-	unsigned char	*ps;
+	if (!arg)
+		return (0);
+	return (!ft_strncmp(arg, BENCH_ARG, MAX(ft_strlen(arg), ft_strlen(BENCH_ARG))));
+}
+
+int	parse_bench(char ***args)
+{
+	size_t	i;
+	size_t	j;
+	int	bench;
 
 	i = 0;
-	ps = (unsigned char *)s;
-	while (i < n)
+	j = 0;
+	bench = 0;
+	while (args[i])
 	{
-		*(ps + i) = (unsigned char)c;
-		i++;
+		while (args[i++][j++])
+		{
+			if (!is_bench(args[i - 1][j - 1]))
+				continue ;
+			else if (!bench)
+				bench = 1;
+			else
+				return (-1);
+		}
 	}
-	return (s);
+	return (bench);
 }
