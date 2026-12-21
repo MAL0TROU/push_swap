@@ -27,11 +27,10 @@ void	ft_lstclear(t_stack *stack)
 	free(stack);
 }
 
-void	ft_stack_init(t_stack *stack_a, t_ops *ops)
+void	ft_stack_init(t_stack *s)
 {
-	stack_a->top = NULL;
-	stack_a->size = 0;
-	*ops = (t_ops){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+	s->top = NULL;
+	s->size = 0;
 }
 
 char	is_valid_stack(t_stack *stack)

@@ -22,7 +22,7 @@ void	ft_lst_rmv(t_stack *stack, t_node *node);
 void	list_printf(t_stack *stack, char *name);
 void	list_print_ranks(t_stack *stack, char *name);
 void	ft_lstclear(t_stack *stack);
-void	ft_stack_init(t_stack *stack_a, t_ops *ops);
+void	ft_stack_init(t_stack *s);
 char	is_valid_stack(t_stack *stack);
 t_stack *to_stack(char **strs);
 void	free_tr(void ***ptr);

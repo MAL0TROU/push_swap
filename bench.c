@@ -14,26 +14,26 @@
 #include "gen_utils.h"
 #include "ft_printf.h"
 
-void	make_bench(double disorder, t_strategy stg, t_ops ops, t_algo algo)
+void	make_bench(t_container *c)
 {
 	char	*strategy;
 	char	*algorithm;
 	
-	if (stg == SIMPLE)
+	if (c->stg == SIMPLE)
 		strategy = "Simple";
-	else if (stg == MEDIUM)
+	else if (c->stg == MEDIUM)
 		strategy = "Medium";
-	else if (stg == COMPLEX)
+	else if (c->stg == COMPLEX)
 		strategy = "Complex";
-	else if (stg == ADAPTIVE)
+	else if (c->stg == ADAPTIVE)
 		strategy = "Adaptive";
-	if (algo == SIMPLE_ALGO)
+	if (c->algo == SIMPLE_ALGO)
 		algorithm = "O(n²)";
-	else if (algo == MEDIUM_ALGO)
+	else if (c->algo == MEDIUM_ALGO)
 		algorithm = "O(n√n)";
-	else if (algo == COMPLEX_ALGO)
+	else if (c->algo == COMPLEX_ALGO)
 		algorithm = "O(nlog n)";
-	print_bench(disorder, strategy, algorithm, ops);
+	print_bench(c->disorder, strategy, algorithm, c->ops);
 }
 
 void	print_bench(double disorder, char *stg, char *comp, t_ops ops)

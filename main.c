@@ -13,15 +13,6 @@
 #include "push_swap.h"
 #include "algos.h"
 
-static void	ft_print_stack_top(t_stack *stack)
-{
-	if (!stack)
-		return ;
-	if (!stack->top)
-		return ;
-	printf("Top -> %d\n", stack->top->val);
-}
-
 static char	***split_args(int argc, char **argv)
 {
 	char	***args;
@@ -47,35 +38,24 @@ static char	***split_args(int argc, char **argv)
 	return (args);
 }
 
-void	print_ops(t_ops *ops)
+void	sort(t_container *c)
 {
-	size_t	total;
-
-	total = ops->sa + ops->sb + ops->pb + ops->pa + ops->ra + ops->rra + ops->rb + ops->rrb;
-	printf("Total operations: %zu\n", total);
-}
-
-void	sort(t_strategy stg, t_stack *a, t_stack *b, t_ops *ops, t_algo *algo)
-{
-	double	disorder;
-
-	disorder = compute_disorder(a);
-	if (a->size <= 3)
-		sort_small_stack(a, ops);
-	else if (stg == SIMPLE)
-		simple_sort(a, b, ops, algo);
-	else if (stg == MEDIUM)
-		medium_sort(a, b, ops, algo);
-	else if (stg == COMPLEX)
-		complex_sort(a, b, ops, algo);
-	else if (stg == ADAPTIVE)
+	if (c->a->size <= 3)
+		sort_small_stack(c->a, &c->ops);
+	else if (c->stg == SIMPLE)
+		simple_sort(c->a, c->b, &c->ops, &c->algo);
+	else if (c->stg == MEDIUM)
+		medium_sort(c->a, c->b, &c->ops, &c->algo);
+	else if (c->stg == COMPLEX)
+		complex_sort(c->a, c->b, &c->ops, &c->algo);
+	else if (c->stg == ADAPTIVE)
 	{
-		if (disorder < .2f)
-			simple_sort(a, b, ops, algo);
-		else if (disorder < .5f)
-			medium_sort(a, b, ops, algo);
+		if (c->disorder < .2f || c->a->size <= 10)
+			simple_sort(c->a, c->b, &c->ops, &c->algo);
+		else if (c->disorder < .5f)
+			medium_sort(c->a, c->b, &c->ops, &c->algo);
 		else
-			complex_sort(a, b, ops, algo);
+			complex_sort(c->a, c->b, &c->ops, &c->algo);
 	}
 }
 
@@ -95,47 +75,38 @@ int	clean_up_err(t_stack *a, t_stack *b, char **nums, char ***args)
 
 int	main(int argc, char *argv[])
 {
-	t_stack	*a;
-	t_stack	*b;
-	t_ops	ops;
 	char	**nums;
 	char	***args;
-	t_strategy	stg;
-	t_algo		algo;
-	int	bench;
-	double	disorder;
+	t_container	container;
 
-	a = NULL;
-	b = NULL;
 	nums = NULL;
 	args = NULL;
-	bench = 0;
-	stg = ADAPTIVE;
 	if (argc <= 1)
-		return (clean_up_err(a, b, nums, args));
+		return (clean_up_err(NULL, NULL, NULL, NULL));
 	args = split_args(argc - 1, &argv[1]);
 	if (!args)
-		return (clean_up_err(a, b, nums, args));
-	stg = parse_strategy(args);
-	if (stg == INVALID_STG)
-		return (clean_up_err(a, b, nums, args));
+		return (clean_up_err(NULL, NULL, NULL, NULL));
+	container.stg = parse_strategy(args);
+	if (container.stg == INVALID_STG)
+		return (clean_up_err(NULL, NULL, NULL, args));
 	nums = parse_nums(args);
 	if (!nums)
-		return (clean_up_err(a, b, nums, args));
-	bench = parse_bench(args);
-	if (bench == -1)
-		return (clean_up_err(a, b, nums, args));
-	a = to_stack(nums);
-	if (!a || !is_valid_stack(a))
-		return (clean_up_err(a, b, nums, args));
-	b = malloc(sizeof(t_stack));
-	if (!b)
-		return (clean_up_err(a, b, nums, args));
-	ft_stack_init(b, &ops);
-	disorder = compute_disorder(a);
-	sort(stg, a, b, &ops, &algo);
-	if (bench)
-		make_bench(disorder, stg, ops, algo);
-	clean_up(a, b, nums, args);
+		return (clean_up_err(NULL, NULL, NULL, args));
+	container.bench = parse_bench(args);
+	if (container.bench == -1)
+		return (clean_up_err(NULL, NULL, nums, args));
+	container.a = to_stack(nums);
+	if (!container.a || !is_valid_stack(container.a))
+		return (clean_up_err(container.a, NULL, nums, args));
+	container.b = malloc(sizeof(t_stack));
+	if (!container.b)
+		return (clean_up_err(container.a, NULL, nums, args));
+	ft_stack_init(container.b);
+	container.ops = (t_ops){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+	container.disorder = compute_disorder(container.a);
+	sort(&container);
+	if (container.bench)
+		make_bench(&container);
+	clean_up(container.a, container.b, nums, args);
 	return (0);
 }
