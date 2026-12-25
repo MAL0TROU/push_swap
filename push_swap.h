@@ -1,10 +1,22 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   push_swap.h                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/25 15:15:21 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/25 15:15:26 by mhmichi          ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
 # include "defs.h"
 # include "parser.h"
 # include "bench.h"
-#include "gen_utils.h"
+# include "gen_utils.h"
 
 void	sa(t_stack *stack, t_ops *ops);
 void	sb(t_stack *stack, t_ops *ops);

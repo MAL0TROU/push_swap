@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/13 17:05:14 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 11:04:40 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/25 15:30:33 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ int	ft_overflow_check(long res, char c)
 		return (1);
 	return (0);
 }
+
 int	ft_atoi(const char *nptr, int *flag)
 {
 	long	result;

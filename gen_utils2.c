@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:10:10 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/16 17:19:08 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/25 16:04:00 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,8 @@
 
 double	compute_disorder(t_stack *a)
 {
-	int	mistakes;
-	int	total_pairs;
+	int		mistakes;
+	int		total_pairs;
 	t_node	*curr_i;
 	t_node	*curr_j;
 
@@ -34,5 +34,40 @@ double	compute_disorder(t_stack *a)
 		}
 		curr_i = curr_i->next;
 	}
-	return ((double)mistakes/total_pairs);
+	return ((double)mistakes / total_pairs);
+}
+
+size_t	ft_sqrt(size_t n)
+{
+	size_t	i;
+
+	i = 0;
+	while (i * i < n && i < n / 2)
+		i++;
+	return (i);
+}
+
+char	***split_args(int argc, char **argv)
+{
+	char	***args;
+	size_t	i;
+
+	args = (char ***)malloc(sizeof(char **) * ((size_t)argc + 1));
+	if (!args)
+		return (NULL);
+	i = 0;
+	while (i < argc)
+	{
+		args[i] = ft_split(argv[i], SPACE);
+		if (!args[i])
+		{
+			while (i)
+				free_db((void **)args[--i]);
+			free((void ***)args);
+			return (NULL);
+		}
+		i++;
+	}
+	args[i] = NULL;
+	return (args);
 }

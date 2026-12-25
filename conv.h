@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 16:42:53 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 12:29:11 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/25 16:08:30 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,6 @@
 # define LHEX_BASE "0123456789abcdef"
 # define DEC_BASE "0123456789"
 
-int	ft_llputnbr(long long n);
-int	ft_putptr(unsigned long n);
-int	ft_uiputnbr_base(unsigned int n, char *base);
-int	ft_ulputnbr_base(unsigned long n, char *base);
-int	ft_fputnbr(double r, int prec);
 int	ft_dllputnbr(int fd, long long n);
 int	ft_dputptr(int fd, unsigned long n);
 int	ft_duiputnbr_base(int fd, unsigned int n, char *base);

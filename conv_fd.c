@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/19 12:05:49 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 12:31:27 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/25 16:16:12 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,32 +100,4 @@ int	ft_dulputnbr_base(int fd, unsigned long n, char *base)
 	}
 	result[size] = base[n % base_len];
 	return (ft_dputstr(fd, result));
-}
-
-int	ft_dfputnbr(int fd, double r, int prec)
-{
-	long long	int_part;
-	long long	mantissa;
-	int		ret;
-	int		total;
-
-	if (prec <= 0)
-		prec = 1;
-	int_part = (long long)r;
-	mantissa = (long long)((r - int_part) * (double)ft_ullpower(10, prec));
-	ret = 0;
-	total = 0;
-	ret = ft_dllputnbr(fd, int_part);
-	if (ret == -1)
-		return (ret);
-	total += ret;
-	ret = ft_dputchar(fd, '.');
-	if (ret == -1)
-		return (ret);
-	total += ret;
-	ret += ft_dllputnbr(fd, mantissa);
-	if (ret == -1)
-		return (ret);
-	total += ret;
-	return (total);
 }

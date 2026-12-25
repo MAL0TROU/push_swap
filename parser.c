@@ -6,32 +6,25 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:00:42 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 15:16:10 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/25 17:04:00 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
 
-int	is_bench(char *arg)
-{
-	if (!arg)
-		return (0);
-	return (!ft_strncmp(arg, BENCH_ARG, MAX(ft_strlen(arg), ft_strlen(BENCH_ARG))));
-}
-
 static t_strategy	extract_strategy(char *str)
 {
 	if (ft_strncmp(str, SIMP_ARG,
-			MAX(ft_strlen(str), ft_strlen(SIMP_ARG))) == 0)
+			max(ft_strlen(str), ft_strlen(SIMP_ARG))) == 0)
 		return (SIMPLE);
 	else if (ft_strncmp(str, MEDI_ARG,
-			MAX(ft_strlen(str), ft_strlen(MEDI_ARG))) == 0)
+			max(ft_strlen(str), ft_strlen(MEDI_ARG))) == 0)
 		return (MEDIUM);
 	else if (ft_strncmp(str, COMP_ARG,
-			MAX(ft_strlen(str), ft_strlen(COMP_ARG))) == 0)
+			max(ft_strlen(str), ft_strlen(COMP_ARG))) == 0)
 		return (COMPLEX);
 	else if (ft_strncmp(str, ADAP_ARG,
-			MAX(ft_strlen(str), ft_strlen(ADAP_ARG))) == 0)
+			max(ft_strlen(str), ft_strlen(ADAP_ARG))) == 0)
 		return (ADAPTIVE);
 	else
 		return (INVALID_STG);
@@ -66,9 +59,27 @@ t_strategy	parse_strategy(char ***args)
 	return (stg);
 }
 
+static	int	dup_arg(char ***numbers, char *arg, size_t *index)
+{
+	if (!numbers || !(*numbers) || !arg)
+		return (-1);
+	if (ft_isnum(arg))
+	{
+		(*numbers)[(*index)++] = ft_strdup(arg);
+		if (!(*numbers)[*index - 1])
+		{
+			while (--(*index))
+				free((*numbers)[*index - 1]);
+			free(*numbers);
+			return (-1);
+		}
+	}
+	return (0);
+}
+
 static char	**extract_nums(char ***args, size_t n_count)
 {
-	char **numbers;
+	char	**numbers;
 	size_t	i;
 	size_t	j;
 	size_t	index;
@@ -82,23 +93,11 @@ static char	**extract_nums(char ***args, size_t n_count)
 	{
 		j = 0;
 		while (args[i - 1][j++])
-		{
-			if (ft_isnum(args[i - 1][j - 1]))
-			{
-				numbers[index++] = ft_strdup(args[i - 1][j - 1]);
-				if (!numbers[index - 1])
-				{
-					while (--index)
-						free(numbers[index - 1]);
-					free(numbers);
-					return (NULL);
-				}
-			}
-		}
+			if (dup_arg(&numbers, args[i - 1][j - 1], &index) == -1)
+				return (NULL);
 	}
 	numbers[index] = NULL;
 	return (numbers);
-
 }
 
 char	**parse_nums(char ***args)
@@ -106,6 +105,7 @@ char	**parse_nums(char ***args)
 	size_t	count;
 	size_t	i;
 	size_t	j;
+	char	**nums;
 
 	if (!args)
 		return (NULL);
