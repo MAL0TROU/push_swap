@@ -6,14 +6,15 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 16:15:24 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 16:54:01 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/25 18:00:45 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "conv.h"
 #include "str.h"
 
-static int	ft_print_float(int fd, long long int_part, long long mantissa, unsigned long long pow)
+static int	ft_print_float(int fd, long long int_part,
+			long long mantissa, unsigned long long pow)
 {
 	int	ret;
 	int	total;
@@ -41,10 +42,10 @@ static int	ft_print_float(int fd, long long int_part, long long mantissa, unsign
 
 int	ft_dfputnbr(int fd, double r, int prec)
 {
-	long long	int_part;
-	long long	mantissa;
-	int		ret;
-	int		total;
+	long long			int_part;
+	long long			mantissa;
+	int					ret;
+	int					total;
 	unsigned long long	pow;
 
 	if (prec <= 0)

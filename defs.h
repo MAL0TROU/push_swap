@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:31:18 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 16:03:04 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/25 18:01:13 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,7 +79,7 @@ typedef struct s_container
 	t_strategy	stg;
 	t_algo		algo;
 	double		disorder;
-	int		bench;
+	int			bench;
 }	t_container;
 
 #endif

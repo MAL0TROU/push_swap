@@ -6,38 +6,13 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:40:18 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/19 16:25:03 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/25 18:24:23 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "push_swap.h"
 #include "get_next_line.h"
 #include "gen_utils.h"
-
-static char	***split_args(int argc, char **argv)
-{
-	char	***args;
-	size_t	i;
-
-	args = (char ***)malloc(sizeof(char **) * (size_t)argc + 1);
-	if (!args)
-		return (NULL);
-	i = 0;
-	while (i < argc)
-	{
-		args[i] = ft_split(argv[i], SPACE);
-		if (!args[i])
-		{
-			while (i)
-				free_db((void **)args[--i]);
-			free((void ***)args);
-			return (NULL);
-		}
-		i++;
-	}
-	args[i] = NULL;
-	return (args);
-}
 
 int	is_sorted(t_stack *a)
 {
@@ -110,7 +85,7 @@ void	ft_checker(t_stack *a, t_stack *b, t_ops *ops)
 			ss(a, b, ops);
 		else
 		{
-			write(1, "ERROR\n", 7);
+			write(1, "Error\n", 7);
 			free(splited[i]);
 			free(splited);
 			return ;
@@ -143,7 +118,8 @@ int	main(int argc, char *argv[])
 		free_tr((void ***)args);
 		return (1);
 	}
-	ft_stack_init(b, &ops);
+	ft_stack_init(b);
+	ops = (t_ops){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
 	char **nums = parse_nums(args);
 	if (!nums)
 	{
