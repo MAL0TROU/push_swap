@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:52:40 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 16:35:16 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/25 17:10:12 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,8 @@ int	get_nparts(char *s, char c)
 
 char	ft_isnum(char *s)
 {
+	if (!s || !*s)
+		return (0);
 	while (*s)
 	{
 		if (*s == '-')
@@ -76,23 +78,14 @@ char	ft_isnum(char *s)
 int	ft_isflag(char *str)
 {
 	return (ft_strncmp(str, SIMP_ARG,
-			MAX(ft_strlen(str), ft_strlen(SIMP_ARG))) == 0
+			max(ft_strlen(str), ft_strlen(SIMP_ARG))) == 0
 		|| ft_strncmp(str, MEDI_ARG,
-			MAX(ft_strlen(str), ft_strlen(MEDI_ARG))) == 0
+			max(ft_strlen(str), ft_strlen(MEDI_ARG))) == 0
 		|| ft_strncmp(str, COMP_ARG,
-			MAX(ft_strlen(str), ft_strlen(COMP_ARG))) == 0
+			max(ft_strlen(str), ft_strlen(COMP_ARG))) == 0
 		|| ft_strncmp(str, ADAP_ARG,
-			MAX(ft_strlen(str), ft_strlen(ADAP_ARG))) == 0
+			max(ft_strlen(str), ft_strlen(ADAP_ARG))) == 0
 		|| ft_strncmp(str, BENCH_ARG,
-			MAX(ft_strlen(str), ft_strlen(BENCH_ARG))) == 0);
-}
-
-size_t	ft_sqrt(size_t n)
-{
-	size_t	i;
-
-	i = 0;
-	while (i * i < n && i < n / 2)
-		i++;
-	return (i);
+			max(ft_strlen(str), ft_strlen(BENCH_ARG))) == 0
+		|| *str);
 }

@@ -16,7 +16,7 @@
 # include "defs.h"
 # include "ft_printf.h"
 
-void	make_bench(double disorder, t_strategy stg, t_ops ops, t_algo algo);
+void	make_bench(t_container *c);
 void	print_bench(double disorder, char *stg, char *comp, t_ops ops);
 
 #endif

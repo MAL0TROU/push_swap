@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:31:18 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/16 18:13:26 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/25 16:03:04 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,6 @@
 # include <limits.h>
 # include <stdlib.h>
 # include <stdio.h>
-
-# define MAX(a, b) (a > b) ? a : b
-# define MIN(a, b) (a < b) ? a : b
 
 # define SPACE ' '
 # define BENCH_ARG "--bench"
@@ -73,5 +70,16 @@ typedef enum e_strategy
 	ADAPTIVE,
 	INVALID_STG
 }	t_strategy;
+
+typedef struct s_container
+{
+	t_stack		*a;
+	t_stack		*b;
+	t_ops		ops;
+	t_strategy	stg;
+	t_algo		algo;
+	double		disorder;
+	int		bench;
+}	t_container;
 
 #endif
