@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:16:29 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/16 18:13:36 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 18:40:26 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,17 +33,22 @@ static	void	get_min(t_stack *a, int *min, size_t *pos)
 	}
 }
 
-void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_algo *algo)
+void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_container *c)
 {
 	t_node	*curr;
 	int		min;
 	size_t	pos;
 	size_t	rot;
+	int	min_size;
 
-	*algo = SIMPLE_ALGO;
+	c->algo = SIMPLE_ALGO;
+	if (c->args.strategy != ADAPTIVE)
+		min_size = 0;
+	else
+		min_size = 3;
 	if (!a->top || a->size < 2)
 		return ;
-	while (a->size > 3)
+	while (a->size > min_size)
 	{
 		pos = 0;
 		get_min(a, &min, &pos);
@@ -57,7 +62,8 @@ void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_algo *algo)
 		pb(b, a, ops);
 		pos = 0;
 	}
-	sort_small_stack(a, ops);
+	if (a->size > 0)
+		sort_small_stack(a, ops);
 	while (b->size > 0)
 		pa(a, b, ops);
 }

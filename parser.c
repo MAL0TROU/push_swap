@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 14:05:10 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/26 17:49:58 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 18:23:13 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,7 @@ int	ft_parse_args(int argc, char **argv, t_args *args)
 
 	if (argc < 2)
 		return (1);
-	splited = split_args(argc, argv);
+	splited = split_args(argc - 1, &argv[1]);
 	if (!splited)
 		return (0);
 	if (!ft_validate_args(splited, args))

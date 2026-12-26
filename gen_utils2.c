@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:10:10 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/26 17:45:14 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 18:31:21 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ double	compute_disorder(t_stack *a)
 	while (curr_i->next != a->top)
 	{
 		curr_j = curr_i->next;
-		while (curr_j->next != a->top)
+		while (curr_j != a->top)
 		{
 			total_pairs++;
 			if (curr_i->val > curr_j->val)

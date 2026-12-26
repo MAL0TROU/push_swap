@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/26 17:40:34 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 18:40:38 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 static void	sort(t_container *c)
 {
 	if (c->args.strategy == SIMPLE)
-		simple_sort(&c->a, &c->b, &c->ops, &c->algo);
+		simple_sort(&c->a, &c->b, &c->ops, c);
 	else if (c->args.strategy == MEDIUM)
 		medium_sort(&c->a, &c->b, &c->ops, &c->algo);
 	else if (c->args.strategy == COMPLEX)
@@ -26,7 +26,7 @@ static void	sort(t_container *c)
 		if (c->a.size <= 3)
 			sort_small_stack(&c->a, &c->ops);
 		else if (c->disorder < .2f || c->a.size <= 10)
-			simple_sort(&c->a, &c->b, &c->ops, &c->algo);
+			simple_sort(&c->a, &c->b, &c->ops, c);
 		else if (c->disorder < .5f)
 			medium_sort(&c->a, &c->b, &c->ops, &c->algo);
 		else
