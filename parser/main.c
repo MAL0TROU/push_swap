@@ -1,45 +1,53 @@
 #include "push_swap.h"
+#include <stdio.h>
+
+#include <stdio.h>
+#include <stddef.h>
+
+void    print_stack(t_stack *stack)
+{
+    t_node  *current;
+    size_t  i;
+
+    //if (!stack || !stack->top)
+    //{
+    //    printf("Stack is empty\n");
+    //    return ;
+    //}
+
+    current = stack->top;
+    i = 0;
+    while (i < stack->size)
+    {
+        printf("[%d]", current->val);
+        if (i < stack->size - 1)
+            printf(" <-> ");
+        current = current->next;
+        i++;
+    }
+    printf("\n");
+}
 
 int	main(int ac, char **av)
 {
+	t_stack	stack_a;
 	t_args	args;
-	size_t	i;
 
-	ft_init(&args);
+	ft_init(&stack_a, &args);
 	if (!ft_parse_args(ac, av, &args))
 	{
 		write(STDERR_FILENO, "Error\n", 6);
 		free(args.numbers);
 		return (1);
 	}
-	i = 0;
-	while (i < args.count)
+	if (!ft_to_stack(&args, &stack_a))
 	{
-		printf("%d\n", args.numbers[i]);
-		i++;
+		ft_lstclear(&stack_a);
+		free(args.numbers);
+		return (1);
 	}
-	printf("strategy = ");
-	switch (args.strategy)
-	{
-		case SIMPLE:
-			printf("simple\n");
-			break ;
-		case MEDIUM:
-			printf("medium\n");
-			break ;
-		case COMPLEX:
-			printf("complex\n");
-			break ;
-		case ADAPTIVE:
-			printf("adaptive\n");
-			break ;
-		case INVALID_STG:
-		default:
-			printf("invalid\n");
-			break ;
-	}
-	printf("bench = %d", args.bench);
+	print_stack(&stack_a);
+	ft_lst_clear(&stack_a);
 	free(args.numbers);
 	return (0);
 }
-

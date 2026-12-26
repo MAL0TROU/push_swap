@@ -4,7 +4,7 @@
 # include <unistd.h>
 # include <limits.h>
 # include <stdlib.h>
-# include <stdio.h>
+# include <stddef.h>
 
 typedef struct s_node
 {
@@ -57,11 +57,10 @@ typedef struct s_args
 	int		*numbers;
 	size_t	count;
 	t_strategy strategy;
-	int		strategy_set;
 	int		bench;
 }	t_args;
 
-void	ft_init(t_args *args);
+void	ft_init(t_stack *stack, t_args *args);
 int		ft_parse_args(int argc, char **argv, t_args *args);
 
 void	sa(t_stack *stack, t_ops *ops);
