@@ -1,27 +1,23 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_utils2.c                                     :+:      :+:    :+:   */
+/*   parser.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 11:28:37 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/26 15:15:49 by oayache          ###   ########.fr       */
+/*   Created: 2026/12/12 15:56:04 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/25 15:16:09 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
+#ifndef PARSER_H
+# define PARSER_H
 
-void	ft_lst_clear(t_stack *stack)
-{
-	t_node	*current;
+# include "gen_utils.h"
 
-	if (!stack)
-		return ;
-	while (stack->top)
-	{
-		current = stack->top;
-		ft_lst_rmv(stack, current);
-		free(current);
-	}
-}
+char		**parse_nums(char ***args);
+t_strategy	parse_strategy(char ***args);
+int			parse_bench(char ***args);
+int			is_bench(char *arg);
+
+#endif

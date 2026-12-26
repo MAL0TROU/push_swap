@@ -3,124 +3,104 @@
 /*                                                        :::      ::::::::   */
 /*   parser.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
+/*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/12 16:00:42 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 17:04:00 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/26 14:05:10 by oayache           #+#    #+#             */
+/*   Updated: 2026/12/26 17:49:58 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
 
-static t_strategy	extract_strategy(char *str)
+static int	ft_strategy_extractor(const char *str, t_args *args)
 {
-	if (ft_strncmp(str, SIMP_ARG,
-			max(ft_strlen(str), ft_strlen(SIMP_ARG))) == 0)
-		return (SIMPLE);
-	else if (ft_strncmp(str, MEDI_ARG,
-			max(ft_strlen(str), ft_strlen(MEDI_ARG))) == 0)
-		return (MEDIUM);
-	else if (ft_strncmp(str, COMP_ARG,
-			max(ft_strlen(str), ft_strlen(COMP_ARG))) == 0)
-		return (COMPLEX);
-	else if (ft_strncmp(str, ADAP_ARG,
-			max(ft_strlen(str), ft_strlen(ADAP_ARG))) == 0)
-		return (ADAPTIVE);
+	int			tmp;
+
+	if (ft_strcmp(str, BENCH_ARG) == 0)
+		args->bench = 1;
+	else if (ft_strcmp(str, SIMP_ARG) == 0)
+		args->strategy = SIMPLE;
+	else if (ft_strcmp(str, COMP_ARG) == 0)
+		args->strategy = COMPLEX;
+	else if (ft_strcmp(str, MEDI_ARG) == 0)
+		args->strategy = MEDIUM;
+	else if (ft_parse_int(str, &tmp))
+		args->count++;
 	else
-		return (INVALID_STG);
+		return (0);
+	return (1);
 }
 
-t_strategy	parse_strategy(char ***args)
+static int	ft_validate_args(char ***splited, t_args *args)
 {
-	size_t		i;
-	size_t		j;
-	size_t		k;
-	t_strategy	stg;
-	t_strategy	old_stg;
+	int	i;
+	int	j;
+
+	i = 0;
+	while (splited[i])
+	{
+		j = 0;
+		while (splited[i][j])
+		{
+			if (ft_strategy_extractor(splited[i][j], args) == 0)
+			{
+				free_tr((void ***)splited);
+				return (0);
+			}
+			j++;
+		}
+		i++;
+	}
+	return (1);
+}
+
+static int	ft_fill_validate(char ***splited, t_args *args)
+{
+	size_t	i;
+	size_t	j;
+	size_t	k;
 
 	i = 0;
 	k = 0;
-	stg = ADAPTIVE;
-	while (args[i++])
+	while (splited[i])
 	{
 		j = 0;
-		while (args[i - 1][j++])
+		while (splited[i][j])
 		{
-			if (ft_strncmp(args[i - 1][j - 1], "--", 2)
-				|| is_bench(args[i - 1][j - 1]))
-				continue ;
-			stg = extract_strategy(args[i - 1][j - 1]);
-			if (k > 0 && old_stg != stg)
-				return (INVALID_STG);
-			old_stg = stg;
-			k++;
+			if (ft_parse_int(splited[i][j], &args->numbers[k]))
+				k++;
+			j++;
 		}
+		i++;
 	}
-	return (stg);
+	return (!ft_has_duplicate(args->numbers, args->count));
 }
 
-static	int	dup_arg(char ***numbers, char *arg, size_t *index)
+int	ft_parse_args(int argc, char **argv, t_args *args)
 {
-	if (!numbers || !(*numbers) || !arg)
-		return (-1);
-	if (ft_isnum(arg))
+	char	***splited;
+
+	if (argc < 2)
+		return (1);
+	splited = split_args(argc, argv);
+	if (!splited)
+		return (0);
+	if (!ft_validate_args(splited, args))
+		return (0);
+	if (args->count > 0)
 	{
-		(*numbers)[(*index)++] = ft_strdup(arg);
-		if (!(*numbers)[*index - 1])
+		args->numbers = malloc(sizeof(int) * args->count);
+		if (!args->numbers)
 		{
-			while (--(*index))
-				free((*numbers)[*index - 1]);
-			free(*numbers);
-			return (-1);
+			free_tr((void ***)splited);
+			return (0);
 		}
 	}
-	return (0);
-}
-
-static char	**extract_nums(char ***args, size_t n_count)
-{
-	char	**numbers;
-	size_t	i;
-	size_t	j;
-	size_t	index;
-
-	numbers = (char **)malloc(sizeof(char *) * (n_count + 1));
-	if (!numbers)
-		return (NULL);
-	i = 0;
-	index = 0;
-	while (args[i++])
+	if (!ft_fill_validate(splited, args))
 	{
-		j = 0;
-		while (args[i - 1][j++])
-			if (dup_arg(&numbers, args[i - 1][j - 1], &index) == -1)
-				return (NULL);
+		free_tr((void ***)splited);
+		return (0);
 	}
-	numbers[index] = NULL;
-	return (numbers);
-}
-
-char	**parse_nums(char ***args)
-{
-	size_t	count;
-	size_t	i;
-	size_t	j;
-	char	**nums;
-
-	if (!args)
-		return (NULL);
-	i = 0;
-	count = 0;
-	while (args[i++])
-	{
-		j = 0;
-		while (args[i - 1][j++])
-		{
-			if (ft_isnum(args[i - 1][j - 1]))
-				count++;
-			else if (!ft_isflag(args[i - 1][j - 1]))
-				return (NULL);
-		}
-	}
-	return (extract_nums(args, count));
+	free_tr((void ***)splited);
+	return (1);
 }

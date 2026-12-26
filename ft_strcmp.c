@@ -1,45 +1,29 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   parser2.c                                          :+:      :+:    :+:   */
+/*   ft_strcmp.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/18 21:02:18 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 16:06:17 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/26 17:42:38 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/26 17:42:56 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "parser.h"
+#include "libft.h"
 
-int	parse_bench(char ***args)
+int	ft_strcmp(const char *s1, const char *s2)
 {
 	size_t	i;
-	size_t	j;
-	int		bench;
 
-	i = 0;
-	bench = 0;
-	while (args[i++])
-	{
-		j = 0;
-		while (args[i - 1][j++])
-		{
-			if (!is_bench(args[i - 1][j - 1]))
-				continue ;
-			else if (!bench)
-				bench = 1;
-			else
-				return (-1);
-		}
-	}
-	return (bench);
-}
-
-int	is_bench(char *arg)
-{
-	if (!arg)
+	if (s1 && s2 && s1 == s2)
 		return (0);
-	return (!ft_strncmp(arg, BENCH_ARG,
-			max(ft_strlen(arg), ft_strlen(BENCH_ARG))));
+	i = 0;
+	while (s1[i] || s2[i])
+	{
+		if (s1[i] != s2[i])
+			return ((unsigned char)s1[i] - (unsigned char)s2[i]);
+		i++;
+	}
+	return (0);
 }

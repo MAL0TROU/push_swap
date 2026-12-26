@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:10:10 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 16:04:00 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 17:45:14 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,9 +61,7 @@ char	***split_args(int argc, char **argv)
 		args[i] = ft_split(argv[i], SPACE);
 		if (!args[i])
 		{
-			while (i)
-				free_db((void **)args[--i]);
-			free((void ***)args);
+			free_tr((void ***)args);
 			return (NULL);
 		}
 		i++;

@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:30:37 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 15:28:09 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 17:31:47 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,13 +20,13 @@ void	make_bench(t_container *c)
 	char	*algorithm;
 
 	algorithm = NULL;
-	if (c->stg == SIMPLE)
+	if (c->args.strategy == SIMPLE)
 		strategy = "Simple";
-	else if (c->stg == MEDIUM)
+	else if (c->args.strategy == MEDIUM)
 		strategy = "Medium";
-	else if (c->stg == COMPLEX)
+	else if (c->args.strategy == COMPLEX)
 		strategy = "Complex";
-	else if (c->stg == ADAPTIVE)
+	else if (c->args.strategy == ADAPTIVE)
 		strategy = "Adaptive";
 	if (c->algo == SIMPLE_ALGO)
 		algorithm = "O(n²)";

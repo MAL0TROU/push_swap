@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 17:01:02 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 17:40:34 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,82 +15,64 @@
 
 static void	sort(t_container *c)
 {
-	if (c->stg == SIMPLE)
-		simple_sort(c->a, c->b, &c->ops, &c->algo);
-	else if (c->stg == MEDIUM)
-		medium_sort(c->a, c->b, &c->ops, &c->algo);
-	else if (c->stg == COMPLEX)
-		complex_sort(c->a, c->b, &c->ops, &c->algo);
-	else if (c->stg == ADAPTIVE)
+	if (c->args.strategy == SIMPLE)
+		simple_sort(&c->a, &c->b, &c->ops, &c->algo);
+	else if (c->args.strategy == MEDIUM)
+		medium_sort(&c->a, &c->b, &c->ops, &c->algo);
+	else if (c->args.strategy == COMPLEX)
+		complex_sort(&c->a, &c->b, &c->ops, &c->algo);
+	else if (c->args.strategy == ADAPTIVE)
 	{
-		if (c->a->size <= 3)
-			sort_small_stack(c->a, &c->ops);
-		else if (c->disorder < .2f || c->a->size <= 10)
-			simple_sort(c->a, c->b, &c->ops, &c->algo);
+		if (c->a.size <= 3)
+			sort_small_stack(&c->a, &c->ops);
+		else if (c->disorder < .2f || c->a.size <= 10)
+			simple_sort(&c->a, &c->b, &c->ops, &c->algo);
 		else if (c->disorder < .5f)
-			medium_sort(c->a, c->b, &c->ops, &c->algo);
+			medium_sort(&c->a, &c->b, &c->ops, &c->algo);
 		else
-			complex_sort(c->a, c->b, &c->ops, &c->algo);
+			complex_sort(&c->a, &c->b, &c->ops, &c->algo);
 	}
 }
 
-static int	clean_up(t_stack *a, t_stack *b, char **nums, char ***args)
+static int	clean_up(t_stack *a, t_stack *b, t_args *args)
 {
 	ft_lstclear(a);
 	ft_lstclear(b);
-	free_db((void **)nums);
-	free_tr((void ***)args);
+	free(args->numbers);
 	return (0);
 }
 
-static int	clean_up_err(t_stack *a, t_stack *b, char **nums, char ***args)
+static int	clean_up_err(t_stack *a, t_stack *b, t_args *args)
 {
-	clean_up(a, b, nums, args);
+	clean_up(a, b, args);
 	return (ft_dprintf(2, "Error\n"));
 }
 
-static int	setup(char ***nums, char ***args, t_container *c)
+static int	setup(int argc, char **argv, t_container *c)
 {
-	if (!args || !c)
+	if (!c)
 		return (-1);
-	c->stg = parse_strategy(args);
-	if (c->stg == INVALID_STG)
+	ft_init(&c->a, &c->args);
+	if (!ft_parse_args(argc, argv, &c->args))
 		return (-1);
-	*nums = parse_nums(args);
-	if (!(*nums))
+	if (!ft_to_stack(&c->args, &c->a))
 		return (-1);
-	c->bench = parse_bench(args);
-	if (c->bench == -1)
-		return (-1);
-	c->a = to_stack(*nums);
-	if (!c->a || !is_valid_stack(c->a))
-		return (-1);
-	c->b = malloc(sizeof(t_stack));
-	if (!c->b)
-		return (-1);
-	ft_stack_init(c->b);
+	ft_stack_init(&c->b);
 	c->ops = (t_ops){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-	c->disorder = compute_disorder(c->a);
+	c->disorder = compute_disorder(&c->a);
 	return (0);
 }
 
 int	main(int argc, char *argv[])
 {
-	char		**nums;
-	char		***args;
 	t_container	container;
 
-	nums = NULL;
-	args = NULL;
 	if (argc <= 1)
-		return (clean_up(NULL, NULL, NULL, NULL));
-	args = split_args(argc - 1, &argv[1]);
-	if (!args)
-		return (clean_up_err(NULL, NULL, NULL, NULL));
-	if (setup(&nums, args, &container))
-		return (clean_up_err(container.a, container.b, nums, args));
+		return (-1);
+	if (setup(argc, argv, &container))
+		return (clean_up_err(&container.a, &container.b, &container.args));
 	sort(&container);
-	if (container.bench)
+	if (container.args.bench)
 		make_bench(&container);
-	return (clean_up(container.a, container.b, nums, args));
+	return (clean_up(&container.a, &container.b, &container.args));
 }

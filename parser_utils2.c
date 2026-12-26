@@ -6,20 +6,12 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 14:12:58 by oayache           #+#    #+#             */
+/*   Updated: 2026/12/26 16:46:55 by mhmichi          ###   ########.fr       */
 /*   Updated: 2026/12/26 16:30:19 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-#include "push_swap.h"
 
-int	ft_strcmp(const char *s1, const char *s2)
-{
-	while (*s1 && *s1 == *s2)
-	{
-		s1++;
-		s2++;
-	}
-	return ((unsigned char)*s1 - (unsigned char)*s2);
-}
+#include "parser.h"
 
 void	ft_init(t_stack *stack, t_args *args)
 {

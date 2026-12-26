@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:31:18 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 16:03:04 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 17:22:22 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,15 +71,22 @@ typedef enum e_strategy
 	INVALID_STG
 }	t_strategy;
 
+typedef struct s_args
+{
+	int		*numbers;
+	size_t	count;
+	t_strategy strategy;
+	int		bench;
+}	t_args;
+
 typedef struct s_container
 {
-	t_stack		*a;
-	t_stack		*b;
+	t_stack		a;
+	t_stack		b;
 	t_ops		ops;
-	t_strategy	stg;
 	t_algo		algo;
 	double		disorder;
-	int		bench;
+	t_args		args;
 }	t_container;
 
 #endif
