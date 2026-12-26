@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 11:16:29 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/26 18:40:26 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 18:48:25 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,17 @@ static	void	get_min(t_stack *a, int *min, size_t *pos)
 	}
 }
 
+static void	set_metadata(t_container *c, int *min_size)
+{
+	if (!c)
+		return ;
+	c->algo = SIMPLE_ALGO;
+	if (c->args.strategy != ADAPTIVE)
+		*min_size = 0;
+	else
+		*min_size = 3;
+}
+
 void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_container *c)
 {
 	t_node	*curr;
@@ -41,11 +52,7 @@ void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_container *c)
 	size_t	rot;
 	int	min_size;
 
-	c->algo = SIMPLE_ALGO;
-	if (c->args.strategy != ADAPTIVE)
-		min_size = 0;
-	else
-		min_size = 3;
+	set_metadata(c, &min_size);
 	if (!a->top || a->size < 2)
 		return ;
 	while (a->size > min_size)
