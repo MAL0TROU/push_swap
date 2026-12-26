@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:28:37 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/18 16:15:36 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/26 20:21:00 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,7 +24,6 @@ void	ft_lstclear(t_stack *stack)
 		ft_lst_rmv(stack, current);
 		free(current);
 	}
-	free(stack);
 }
 
 void	ft_stack_init(t_stack *s)
