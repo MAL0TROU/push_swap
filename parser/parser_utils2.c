@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 14:12:58 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/26 14:54:03 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/26 16:30:19 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -48,4 +48,24 @@ void	*ft_to_stack(t_args *args, t_stack *stack)
 		i++;
 	}
 	return (stack);
+}
+
+int	ft_has_duplicate(int *numbers, size_t size)
+{
+	size_t	i;
+	size_t	j;
+
+	i = 0;
+	while (i < size)
+	{
+		j = i + 1;
+		while (j < size)
+		{
+			if (numbers[i] == numbers[j])
+				return (1);
+			j++;
+		}
+		i++;
+	}
+	return (0);
 }

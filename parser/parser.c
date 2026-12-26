@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 14:05:10 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/26 14:25:25 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/26 16:30:47 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "push_swap.h"
@@ -82,16 +82,12 @@ int	ft_fill_validate(char ***splited, t_args *args)
 		while (splited[i][j])
 		{
 			if (ft_parse_int(splited[i][j], &args->numbers[k]))
-			{
 				k++;
-				if (j < i && args->numbers[i] == args->numbers[j])
-					return (0);
-			}
 			j++;
 		}
 		i++;
 	}
-	return (1);
+	return (!ft_has_duplicate(args->numbers, args->count));
 }
 
 int	ft_parse_args(int argc, char **argv, t_args *args)
