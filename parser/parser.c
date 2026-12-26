@@ -198,19 +198,11 @@ int	ft_fill_validate(char ***splited, t_args *args)
 		while (splited[i][j])
 		{
 			if (ft_parse_int(splited[i][j], &args->numbers[k]))
+			{
 				k++;
-			j++;
-		}
-		i++;
-	}
-	i = 0;
-	while (i < args->count)
-	{
-		j = 0;
-		while (j < i)
-		{
-			if (args->numbers[i] == args->numbers[j])
-				return (0);
+				if (j < i && args->numbers[i] == args->numbers[j])
+					return (0);
+			}
 			j++;
 		}
 		i++;
