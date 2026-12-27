@@ -18,7 +18,6 @@
 
 void	free_tr(void ***ptr);
 void	free_db(void **ptr);
-int		get_nparts(char *s, char c);
 double	compute_disorder(t_stack *a);
 char	***split_args(int argc, char **argv);
 

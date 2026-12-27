@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_utils3.c                                     :+:      :+:    :+:   */
+/*   stack_utils2.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 11:27:44 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/27 14:09:45 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/27 16:57:15 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,20 @@
 static void	sort_two_stack(t_stack *s, t_ops *ops)
 {
 	if (s->top->val > s->top->next->val)
+		sa(s, ops);
+}
+
+static void	perform_ops(t_stack *s, t_ops *ops, int min, int max)
+{
+	if (!s || !ops)
+		return ;
+	if (max == 0)
+		ra(s, ops);
+	else if (max == 1)
+		rra(s, ops);
+	if ((max == 2 && min == 1)
+		|| (max == 1 && min == 0)
+		|| (max == 0 && min == 2))
 		sa(s, ops);
 }
 
@@ -40,17 +54,12 @@ static void	sort_three_stack(t_stack *s, t_ops *ops)
 		else
 			min = 2;
 	}
-	if (max == 0)
-		ra(s, ops);
-	else if (max == 1)
-		rra(s, ops);
-	if (max == 2 && min == 1 || max == 1 && min == 0 || max == 0 && min == 2)
-		sa(s, ops);
+	perform_ops(s, ops, min, max);
 }
 
 void	sort_small_stack(t_stack *s, t_ops *ops)
 {
-	if (!s || !ops)
+	if (!s)
 		return ;
 	if (s->size <= 2)
 		sort_two_stack(s, ops);
@@ -82,10 +91,4 @@ void	rank_elements(t_stack *s)
 		curr_i = curr_i->next;
 		i++;
 	}
-}
-
-void	ft_stack_init(t_stack *s)
-{
-	s->top = NULL;
-	s->size = 0;
 }

@@ -17,8 +17,10 @@ size_t	ft_sqrt(size_t n)
 	size_t	i;
 
 	i = 0;
-	while (i * i < n && i < n / 2)
+	while (i * i < n)
 		i++;
+	if (i * i > n)
+		return (i - 1);
 	return (i);
 }
 

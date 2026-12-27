@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:31:18 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/26 17:22:22 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/27 16:19:34 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@
 typedef struct s_node
 {
 	int				val;
-	int				rank;
+	size_t			rank;
 	struct s_node	*prev;
 	struct s_node	*next;
 }	t_node;
@@ -79,9 +79,9 @@ typedef struct s_container
 	t_algo		algo;
 	t_strategy	stg;
 	double		disorder;
-	int		*numbers;
-	size_t	count;
-	int		bench;
+	int			*numbers;
+	size_t		count;
+	int			bench;
 }	t_container;
 
 #endif

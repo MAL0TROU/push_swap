@@ -33,7 +33,7 @@ static	void	get_min(t_stack *a, int *min, size_t *pos)
 	}
 }
 
-static void	set_metadata(t_container *c, int *min_size)
+static void	set_metadata(t_container *c, size_t *min_size)
 {
 	if (!c)
 		return ;
@@ -46,11 +46,10 @@ static void	set_metadata(t_container *c, int *min_size)
 
 void	simple_sort(t_container *c)
 {
-	t_node	*curr;
 	int		min;
 	size_t	pos;
 	size_t	rot;
-	int	min_size;
+	size_t	min_size;
 
 	set_metadata(c, &min_size);
 	if (!c || !c->a.top || c->a.size < 2)

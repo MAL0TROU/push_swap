@@ -44,6 +44,7 @@ static int	clean_up(t_container *c)
 		free(c->numbers);
 	return (0);
 }
+
 static int	clean_up_err(t_container *c)
 {
 	clean_up(c);
@@ -73,6 +74,8 @@ int	main(int argc, char *argv[])
 		return (-1);
 	if (setup(argc, argv, &container) || !container.a.top)
 		return (clean_up_err(&container));
+	if (container.disorder == 0.0f)
+		return (clean_up(&container));
 	sort(&container);
 	if (container.bench)
 		make_bench(&container);

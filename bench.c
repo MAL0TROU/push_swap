@@ -19,6 +19,7 @@ void	make_bench(t_container *c)
 	char	*algorithm;
 
 	algorithm = NULL;
+	strategy = NULL;
 	if (c->stg == SIMPLE)
 		strategy = "Simple";
 	else if (c->stg == MEDIUM)

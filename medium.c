@@ -12,13 +12,11 @@
 
 #include "algos.h"
 
-static void	push_chunks(t_stack *a, t_stack *b, t_ops *ops)
+static void	push_chunks(t_stack *a, t_stack *b, t_ops *ops, size_t num_chunks)
 {
-	size_t	num_chunks;
 	size_t	chunk_index;
 	size_t	i;
 
-	num_chunks = ft_sqrt(a->size);
 	chunk_index = 0;
 	while (chunk_index < num_chunks)
 	{
@@ -87,7 +85,12 @@ static void	sort(t_stack *a, t_stack *b, t_ops *ops)
 
 void	medium_sort(t_container *c)
 {
+	size_t	num_chunks;
+
 	c->algo = MEDIUM_ALGO;
-	push_chunks(&c->a, &c->b, &c->ops);
+	num_chunks = ft_sqrt(c->a.size);
+	if (num_chunks * num_chunks < c->a.size)
+		num_chunks++;
+	push_chunks(&c->a, &c->b, &c->ops, num_chunks);
 	sort(&c->a, &c->b, &c->ops);
 }

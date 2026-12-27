@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 14:52:40 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 17:10:12 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/27 16:57:31 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 void	free_tr(void ***ptr)
 {
 	size_t	i;
-	
+
 	if (!ptr)
 		return ;
 	i = 0;
@@ -37,29 +37,6 @@ void	free_db(void **ptr)
 	free(ptr);
 }
 
-int	get_nparts(char *s, char c)
-{
-	size_t	i;
-	int		nparts;
-
-	i = 0;
-	nparts = 1;
-	if (!s)
-		return (0);
-	while (s[i] == c && s[i])
-		i++;
-	if (!s[i])
-		return (0);
-	while (s[i])
-	{
-		if (i < ft_strlen(s) - 1)
-			if (s[i] == c && s[i + 1] != c)
-				nparts++;
-		i++;
-	}
-	return (nparts);
-}
-
 double	compute_disorder(t_stack *a)
 {
 	int		mistakes;
@@ -70,7 +47,7 @@ double	compute_disorder(t_stack *a)
 	mistakes = 0;
 	total_pairs = 0;
 	curr_i = a->top;
-	while (a->size > 0  && curr_i->next != a->top)
+	while (a->size > 0 && curr_i->next != a->top)
 	{
 		curr_j = curr_i->next;
 		while (curr_j != a->top)
@@ -88,7 +65,7 @@ double	compute_disorder(t_stack *a)
 char	***split_args(int argc, char **argv)
 {
 	char	***args;
-	size_t	i;
+	int		i;
 
 	args = (char ***)malloc(sizeof(char **) * ((size_t)argc + 1));
 	if (!args)

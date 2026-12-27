@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 14:12:58 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/26 16:46:55 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/27 16:56:50 by mhmichi          ###   ########.fr       */
 /*   Updated: 2026/12/26 16:30:19 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
@@ -22,8 +22,9 @@ int	ft_init_container(t_container *c)
 	c->stg = ADAPTIVE;
 	c->bench = 0;
 	c->ops = (t_ops){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-	ft_stack_init(&c->a);
-	ft_stack_init(&c->b);
+	c->a.top = NULL;
+	c->a = (t_stack){NULL, 0};
+	c->b = (t_stack){NULL, 0};
 	return (1);
 }
 

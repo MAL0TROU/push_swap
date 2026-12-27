@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "defs.h"
+#include "checker_bonus.h"
 
 void	ra(t_stack *stack)
 {
