@@ -41,69 +41,6 @@ void	sort_small_stack(t_stack *s, t_ops *ops)
 	if (max == 2 && min == 1 || max == 1 && min == 0 || max == 0 && min == 2)
 		sa(s, ops);
 }
-
-void	list_print_ranks(t_stack *stack, char *name)
-{
-	t_node	*current;
-
-	printf("%s: ", name);
-	if (!stack || !stack->top || !stack->size)
-	{
-		printf("\n");
-		return ;
-	}
-	current = stack->top;
-	while (1)
-	{
-		printf("%d ", current->rank);
-		current = current->next;
-		if (current == stack->top)
-			break ;
-	}
-	printf("\n");
-}
-
-int	convert_to_int(char **strs, size_t i, t_stack *stack)
-{
-	int		flag;
-	t_node	*node;
-
-	flag = 0;
-	node = malloc(sizeof(t_node));
-	if (!node)
-		return (0);
-	node->val = ft_atoi(strs[i], &flag);
-	if (flag)
-	{
-		free(node);
-		return (0);
-	}
-	node->rank = 0;
-	ft_lstadd_back(stack, node);
-	return (1);
-}
-
-int	convert_to_stack(char **strs, t_stack *stack, size_t size)
-{
-	size_t	i;
-
-	i = 0;
-	while (i < size - 1 && strs[i])
-	{
-		if (!ft_isnum(strs[i]))
-		{
-			ft_lstclear(stack);
-			return (0);
-		}
-		if (!convert_to_int(strs, i, stack))
-			return (0);
-		i++;
-	}
-	if (!convert_to_int(strs, i, stack))
-		return (0);
-	return (1);
-}
-
 void	rank_elements(t_stack *s)
 {
 	size_t	count;

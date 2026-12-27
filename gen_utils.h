@@ -31,7 +31,6 @@ void	free_db(void **ptr);
 int		get_nparts(char *s, char c);
 int		ft_isflag(char *str);
 char	ft_isnum(char *s);
-int		ft_atoi(const char *nptr, int *flag);
 int		ft_isdigit(int c);
 char	**ft_split(char const *s, char c);
 char	*ft_strdup(const char *s);

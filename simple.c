@@ -67,7 +67,6 @@ void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_container *c)
 			while (rot--)
 				rra(a, ops);
 		pb(b, a, ops);
-		pos = 0;
 	}
 	if (a->size > 0)
 		sort_small_stack(a, ops);

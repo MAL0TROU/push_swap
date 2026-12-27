@@ -24,6 +24,8 @@ static int	ft_strategy_extractor(const char *str, t_args *args)
 		args->strategy = COMPLEX;
 	else if (ft_strcmp(str, MEDI_ARG) == 0)
 		args->strategy = MEDIUM;
+	else if (ft_strcmp(str, ADAP_ARG) == 0)
+		args->strategy = ADAPTIVE;
 	else if (ft_parse_int(str, &tmp))
 		args->count++;
 	else
@@ -40,6 +42,11 @@ static int	ft_validate_args(char ***splited, t_args *args)
 	while (splited[i])
 	{
 		j = 0;
+		if (!splited[i][j])
+		{
+			free_tr((void ***)splited);
+			return (0);
+		}
 		while (splited[i][j])
 		{
 			if (ft_strategy_extractor(splited[i][j], args) == 0)

@@ -61,6 +61,6 @@ int	ft_parse_int(const char *str, int *value)
 	}
 	if (*digits)
 		return (0);
-	*value = ft_atoi(str, NULL);
+	*value = ft_atoi(str);
 	return (1);
 }

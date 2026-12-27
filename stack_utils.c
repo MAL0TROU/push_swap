@@ -36,15 +36,16 @@ void	ft_lstadd_front(t_stack *stack, t_node *node)
 		stack->top = node;
 		node->prev = node;
 		node->next = node;
-		stack->size++;
-		return ;
 	}
-	bottom = stack->top->prev;
-	node->next = stack->top;
-	node->prev = stack->top->prev;
-	stack->top->prev = node;
-	bottom->next = node;
-	stack->top = node;
+	else
+	{
+		bottom = stack->top->prev;
+		node->next = stack->top;
+		node->prev = stack->top->prev;
+		stack->top->prev = node;
+		bottom->next = node;
+		stack->top = node;
+	}
 	stack->size++;
 }
 

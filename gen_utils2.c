@@ -22,7 +22,7 @@ double	compute_disorder(t_stack *a)
 	mistakes = 0;
 	total_pairs = 0;
 	curr_i = a->top;
-	while (curr_i->next != a->top)
+	while (a->size > 0  && curr_i->next != a->top)
 	{
 		curr_j = curr_i->next;
 		while (curr_j != a->top)
