@@ -25,31 +25,28 @@ static size_t	get_bits(size_t n)
 	return (bits);
 }
 
-void	complex_sort(t_stack *a, t_stack *b, t_ops *ops, t_algo *algo)
+void	complex_sort(t_container *c)
 {
 	size_t	i;
 	size_t	j;
 	size_t	len;
 	size_t	bits;
 
-	*algo = COMPLEX_ALGO;
-	if (a->size < 3)
-		return ;
-	bits = get_bits(a->size - 1);
+	c->algo = COMPLEX_ALGO;
+	bits = get_bits(c->a.size - 1);
 	i = 0;
-	rank_elements(a);
 	while (i++ < bits)
 	{
-		len = a->size;
+		len = c->a.size;
 		j = 0;
 		while (j++ < len)
 		{
-			if ((a->top->rank >> (i - 1)) & 1)
-				ra(a, ops);
+			if ((c->a.top->rank >> (i - 1)) & 1)
+				ra(&c->a, &c->ops);
 			else
-				pb(b, a, ops);
+				pb(&c->b, &c->a, &c->ops);
 		}
-		while (b->size)
-			pa(a, b, ops);
+		while (c->b.size)
+			pa(&c->a, &c->b, &c->ops);
 	}
 }

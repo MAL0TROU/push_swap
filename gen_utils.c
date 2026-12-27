@@ -60,32 +60,50 @@ int	get_nparts(char *s, char c)
 	return (nparts);
 }
 
-char	ft_isnum(char *s)
+double	compute_disorder(t_stack *a)
 {
-	if (!s || !*s)
-		return (0);
-	while (*s)
+	int		mistakes;
+	int		total_pairs;
+	t_node	*curr_i;
+	t_node	*curr_j;
+
+	mistakes = 0;
+	total_pairs = 0;
+	curr_i = a->top;
+	while (a->size > 0  && curr_i->next != a->top)
 	{
-		if (*s == '-')
-			s++;
-		if (!*s || !ft_isdigit(*s))
-			return (0);
-		s++;
+		curr_j = curr_i->next;
+		while (curr_j != a->top)
+		{
+			total_pairs++;
+			if (curr_i->val > curr_j->val)
+				mistakes++;
+			curr_j = curr_j->next;
+		}
+		curr_i = curr_i->next;
 	}
-	return (1);
+	return ((double)mistakes / total_pairs);
 }
 
-int	ft_isflag(char *str)
+char	***split_args(int argc, char **argv)
 {
-	return (ft_strncmp(str, SIMP_ARG,
-			max(ft_strlen(str), ft_strlen(SIMP_ARG))) == 0
-		|| ft_strncmp(str, MEDI_ARG,
-			max(ft_strlen(str), ft_strlen(MEDI_ARG))) == 0
-		|| ft_strncmp(str, COMP_ARG,
-			max(ft_strlen(str), ft_strlen(COMP_ARG))) == 0
-		|| ft_strncmp(str, ADAP_ARG,
-			max(ft_strlen(str), ft_strlen(ADAP_ARG))) == 0
-		|| ft_strncmp(str, BENCH_ARG,
-			max(ft_strlen(str), ft_strlen(BENCH_ARG))) == 0
-		|| *str);
+	char	***args;
+	size_t	i;
+
+	args = (char ***)malloc(sizeof(char **) * ((size_t)argc + 1));
+	if (!args)
+		return (NULL);
+	i = 0;
+	while (i < argc)
+	{
+		args[i] = ft_split(argv[i], SPACE);
+		if (!args[i])
+		{
+			free_tr((void ***)args);
+			return (NULL);
+		}
+		i++;
+	}
+	args[i] = NULL;
+	return (args);
 }

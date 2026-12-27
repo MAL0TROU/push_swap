@@ -1,28 +1,86 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   stack_utils2.c                                     :+:      :+:    :+:   */
+/*   stack_utils3.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 11:28:37 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/26 20:54:23 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/16 11:27:44 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/27 14:09:45 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "gen_utils.h"
+#include "stack_utils.h"
+#include "push_swap.h"
 
-void	ft_lstclear(t_stack *stack)
+static void	sort_two_stack(t_stack *s, t_ops *ops)
 {
-	t_node	*current;
+	if (s->top->val > s->top->next->val)
+		sa(s, ops);
+}
 
-	if (!stack)
-		return ;
-	while (stack->top)
+static void	sort_three_stack(t_stack *s, t_ops *ops)
+{
+	size_t	min;
+	size_t	max;
+
+	min = 0;
+	max = 0;
+	if (s->top->next->val > s->top->val || s->top->prev->val > s->top->val)
 	{
-		current = stack->top;
-		ft_lst_rmv(stack, current);
-		free(current);
+		if (s->top->next->val > s->top->prev->val)
+			max = 1;
+		else
+			max = 2;
+	}
+	if (s->top->next->val < s->top->val || s->top->prev->val < s->top->val)
+	{
+		if (s->top->next->val < s->top->prev->val)
+			min = 1;
+		else
+			min = 2;
+	}
+	if (max == 0)
+		ra(s, ops);
+	else if (max == 1)
+		rra(s, ops);
+	if (max == 2 && min == 1 || max == 1 && min == 0 || max == 0 && min == 2)
+		sa(s, ops);
+}
+
+void	sort_small_stack(t_stack *s, t_ops *ops)
+{
+	if (!s || !ops)
+		return ;
+	if (s->size <= 2)
+		sort_two_stack(s, ops);
+	else if (s->size == 3)
+		sort_three_stack(s, ops);
+	return ;
+}
+
+void	rank_elements(t_stack *s)
+{
+	size_t	count;
+	size_t	i;
+	t_node	*curr_i;
+	t_node	*curr_j;
+
+	curr_i = s->top;
+	i = 0;
+	while (curr_i && i < s->size)
+	{
+		count = 0;
+		curr_j = curr_i->next;
+		while (curr_j && curr_j != curr_i)
+		{
+			if (curr_j->val < curr_i->val)
+				count++;
+			curr_j = curr_j->next;
+		}
+		curr_i->rank = count;
+		curr_i = curr_i->next;
+		i++;
 	}
 }
 

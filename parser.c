@@ -12,28 +12,28 @@
 
 #include "parser.h"
 
-static int	ft_strategy_extractor(const char *str, t_args *args)
+static int	ft_strategy_extractor(const char *str, t_container *c)
 {
 	int			tmp;
 
 	if (ft_strcmp(str, BENCH_ARG) == 0)
-		args->bench = 1;
+		c->bench = 1;
 	else if (ft_strcmp(str, SIMP_ARG) == 0)
-		args->strategy = SIMPLE;
+		c->stg = SIMPLE;
 	else if (ft_strcmp(str, COMP_ARG) == 0)
-		args->strategy = COMPLEX;
+		c->stg = COMPLEX;
 	else if (ft_strcmp(str, MEDI_ARG) == 0)
-		args->strategy = MEDIUM;
+		c->stg = MEDIUM;
 	else if (ft_strcmp(str, ADAP_ARG) == 0)
-		args->strategy = ADAPTIVE;
+		c->stg = ADAPTIVE;
 	else if (ft_parse_int(str, &tmp))
-		args->count++;
+		c->count++;
 	else
 		return (0);
 	return (1);
 }
 
-static int	ft_validate_args(char ***splited, t_args *args)
+static int	ft_validate_args(char ***splited, t_container *c)
 {
 	int	i;
 	int	j;
@@ -49,7 +49,7 @@ static int	ft_validate_args(char ***splited, t_args *args)
 		}
 		while (splited[i][j])
 		{
-			if (ft_strategy_extractor(splited[i][j], args) == 0)
+			if (ft_strategy_extractor(splited[i][j], c) == 0)
 			{
 				free_tr((void ***)splited);
 				return (0);
@@ -61,7 +61,7 @@ static int	ft_validate_args(char ***splited, t_args *args)
 	return (1);
 }
 
-static int	ft_fill_validate(char ***splited, t_args *args)
+static int	ft_fill_validate(char ***splited, t_container *c)
 {
 	size_t	i;
 	size_t	j;
@@ -74,16 +74,16 @@ static int	ft_fill_validate(char ***splited, t_args *args)
 		j = 0;
 		while (splited[i][j])
 		{
-			if (ft_parse_int(splited[i][j], &args->numbers[k]))
+			if (ft_parse_int(splited[i][j], &c->numbers[k]))
 				k++;
 			j++;
 		}
 		i++;
 	}
-	return (!ft_has_duplicate(args->numbers, args->count));
+	return (!ft_has_duplicate(c->numbers, c->count));
 }
 
-int	ft_parse_args(int argc, char **argv, t_args *args)
+int	ft_parse_args(int argc, char **argv, t_container *c)
 {
 	char	***splited;
 
@@ -92,18 +92,18 @@ int	ft_parse_args(int argc, char **argv, t_args *args)
 	splited = split_args(argc - 1, &argv[1]);
 	if (!splited)
 		return (0);
-	if (!ft_validate_args(splited, args))
+	if (!ft_validate_args(splited, c))
 		return (0);
-	if (args->count > 0)
+	if (c->count > 0)
 	{
-		args->numbers = malloc(sizeof(int) * args->count);
-		if (!args->numbers)
+		c->numbers = malloc(sizeof(int) * c->count);
+		if (!c->numbers)
 		{
 			free_tr((void ***)splited);
 			return (0);
 		}
 	}
-	if (!ft_fill_validate(splited, args))
+	if (!ft_fill_validate(splited, c))
 	{
 		free_tr((void ***)splited);
 		return (0);

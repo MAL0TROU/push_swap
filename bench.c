@@ -12,7 +12,6 @@
 
 #include "bench.h"
 #include "gen_utils.h"
-#include "ft_printf.h"
 
 void	make_bench(t_container *c)
 {
@@ -20,13 +19,13 @@ void	make_bench(t_container *c)
 	char	*algorithm;
 
 	algorithm = NULL;
-	if (c->args.strategy == SIMPLE)
+	if (c->stg == SIMPLE)
 		strategy = "Simple";
-	else if (c->args.strategy == MEDIUM)
+	else if (c->stg == MEDIUM)
 		strategy = "Medium";
-	else if (c->args.strategy == COMPLEX)
+	else if (c->stg == COMPLEX)
 		strategy = "Complex";
-	else if (c->args.strategy == ADAPTIVE)
+	else if (c->stg == ADAPTIVE)
 		strategy = "Adaptive";
 	if (c->algo == SIMPLE_ALGO)
 		algorithm = "O(n²)";

@@ -92,23 +92,20 @@ static int	ft_checker(t_stack *a, t_stack *b, char *joined, int is_executed)
 
 int	main(int argc, char **argv)
 {
-	t_stack	a;
-	t_stack	b;
-	t_args	args;
+	t_container	c;
 
 	if (argc < 2)
 		return (0);
-	ft_init(&a, &args);
-	b = (t_stack){NULL, 0};
-	if (!ft_parse_bonus(argc, argv, &args) || !ft_to_stack(&args, &a)
-		|| !ft_checker(&a, &b, NULL, 1))
+	ft_init_container(&c);
+	if (!ft_parse_bonus(argc, argv, &c) || !ft_to_stack(&c)
+		|| !ft_checker(&c.a, &c.b, NULL, 1))
 		write(2, "Error\n", 6);
-	else if (is_sorted(&a, &b))
+	else if (is_sorted(&c.a, &c.b))
 		write(1, "OK\n", 3);
 	else
 		write(1, "KO\n", 3);
-	ft_clear_stack(&a);
-	ft_clear_stack(&b);
-	free(args.numbers);
+	ft_clear_stack(&c.a);
+	ft_clear_stack(&c.b);
+	free(c.numbers);
 	return (0);
 }

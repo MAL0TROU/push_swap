@@ -13,7 +13,10 @@
 #ifndef FT_MATH_H
 # define FT_MATH_H
 
-unsigned long long	ft_ullpower(unsigned long long b, unsigned long long e);
+# include <stddef.h>
+
+size_t	ft_sqrt(size_t n);
+size_t	ft_ullpower(size_t b, size_t e);
 long long	max(long long a, long long b);
 long long	min(long long a, long long b);
 

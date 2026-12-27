@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "gen_utils.h"
+#include "stack_utils.h"
 
 t_node	*ft_new_node(int value)
 {
@@ -96,23 +96,16 @@ void	ft_lst_rmv(t_stack *stack, t_node *node)
 	node->next = NULL;
 }
 
-void	list_printf(t_stack *stack, char *name)
+void	ft_lstclear(t_stack *stack)
 {
 	t_node	*current;
 
-	printf("%s: ", name);
-	if (!stack || !stack->top || !stack->size)
-	{
-		printf("\n");
+	if (!stack)
 		return ;
-	}
-	current = stack->top;
-	while (1)
+	while (stack->top)
 	{
-		printf("%d ", current->val);
-		current = current->next;
-		if (current == stack->top)
-			break ;
+		current = stack->top;
+		ft_lst_rmv(stack, current);
+		free(current);
 	}
-	printf("\n");
 }

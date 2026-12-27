@@ -12,9 +12,19 @@
 
 #include "ft_math.h"
 
-unsigned long long	ft_ullpower(unsigned long long b, unsigned long long e)
+size_t	ft_sqrt(size_t n)
 {
-	unsigned long long	res;
+	size_t	i;
+
+	i = 0;
+	while (i * i < n && i < n / 2)
+		i++;
+	return (i);
+}
+
+size_t	ft_ullpower(size_t b, size_t e)
+{
+	size_t	res;
 
 	res = 1;
 	while (e--)

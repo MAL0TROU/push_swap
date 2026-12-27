@@ -71,22 +71,17 @@ typedef enum e_strategy
 	INVALID_STG
 }	t_strategy;
 
-typedef struct s_args
-{
-	int		*numbers;
-	size_t	count;
-	t_strategy strategy;
-	int		bench;
-}	t_args;
-
 typedef struct s_container
 {
 	t_stack		a;
 	t_stack		b;
 	t_ops		ops;
 	t_algo		algo;
+	t_strategy	stg;
 	double		disorder;
-	t_args		args;
+	int		*numbers;
+	size_t	count;
+	int		bench;
 }	t_container;
 
 #endif

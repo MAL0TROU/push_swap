@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:56:15 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/16 18:13:47 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/27 14:12:06 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,10 +85,9 @@ static void	sort(t_stack *a, t_stack *b, t_ops *ops)
 	}
 }
 
-void	medium_sort(t_stack *a, t_stack *b, t_ops *ops, t_algo *algo)
+void	medium_sort(t_container *c)
 {
-	*algo = MEDIUM_ALGO;
-	rank_elements(a);
-	push_chunks(a, b, ops);
-	sort(a, b, ops);
+	c->algo = MEDIUM_ALGO;
+	push_chunks(&c->a, &c->b, &c->ops);
+	sort(&c->a, &c->b, &c->ops);
 }

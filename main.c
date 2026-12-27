@@ -15,35 +15,38 @@
 
 static void	sort(t_container *c)
 {
-	if (c->args.strategy == SIMPLE)
-		simple_sort(&c->a, &c->b, &c->ops, c);
-	else if (c->args.strategy == MEDIUM)
-		medium_sort(&c->a, &c->b, &c->ops, &c->algo);
-	else if (c->args.strategy == COMPLEX)
-		complex_sort(&c->a, &c->b, &c->ops, &c->algo);
-	else if (c->args.strategy == ADAPTIVE)
+	if (c->stg == SIMPLE)
+		simple_sort(c);
+	else if (c->stg == MEDIUM)
+		medium_sort(c);
+	else if (c->stg == COMPLEX)
+		complex_sort(c);
+	else if (c->stg == ADAPTIVE)
 	{
 		if (c->a.size <= 3)
 			sort_small_stack(&c->a, &c->ops);
 		else if (c->disorder < .2f || c->a.size <= 5)
-			simple_sort(&c->a, &c->b, &c->ops, c);
+			simple_sort(c);
 		else if (c->disorder < .5f)
-			medium_sort(&c->a, &c->b, &c->ops, &c->algo);
+			medium_sort(c);
 		else
-			complex_sort(&c->a, &c->b, &c->ops, &c->algo);
+			complex_sort(c);
 	}
 }
 
-static int	clean_up(t_stack *a, t_stack *b, t_args *args)
+static int	clean_up(t_container *c)
 {
-	ft_lstclear(a);
-	ft_lstclear(b);
-	free(args->numbers);
+	if (!c)
+		return (-1);
+	ft_lstclear(&c->a);
+	ft_lstclear(&c->b);
+	if (c->numbers)
+		free(c->numbers);
 	return (0);
 }
-static int	clean_up_err(t_stack *a, t_stack *b, t_args *args)
+static int	clean_up_err(t_container *c)
 {
-	clean_up(a, b, args);
+	clean_up(c);
 	return (write(2, "Error\n", 6));
 }
 
@@ -51,15 +54,14 @@ static int	setup(int argc, char **argv, t_container *c)
 {
 	if (!c)
 		return (-1);
-	ft_init(&c->a, &c->args);
-	ft_init(&c->b, &c->args);
-	if (!ft_parse_args(argc, argv, &c->args))
+	if (!ft_init_container(c))
 		return (-1);
-	if (!ft_to_stack(&c->args, &c->a))
+	if (!ft_parse_args(argc, argv, c))
 		return (-1);
-	ft_stack_init(&c->b);
-	c->ops = (t_ops){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+	if (!ft_to_stack(c))
+		return (-1);
 	c->disorder = compute_disorder(&c->a);
+	rank_elements(&c->a);
 	return (0);
 }
 
@@ -70,9 +72,9 @@ int	main(int argc, char *argv[])
 	if (argc <= 1)
 		return (-1);
 	if (setup(argc, argv, &container) || !container.a.top)
-		return (clean_up_err(&container.a, &container.b, &container.args));
+		return (clean_up_err(&container));
 	sort(&container);
-	if (container.args.bench)
+	if (container.bench)
 		make_bench(&container);
-	return (clean_up(&container.a, &container.b, &container.args));
+	return (clean_up(&container));
 }

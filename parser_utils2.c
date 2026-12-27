@@ -13,33 +13,35 @@
 
 #include "parser.h"
 
-void	ft_init(t_stack *stack, t_args *args)
+int	ft_init_container(t_container *c)
 {
-	if (!args || !stack)
-		return ;
-	args->numbers = NULL;
-	args->count = 0;
-	args->strategy = ADAPTIVE;
-	args->bench = 0;
-	stack->top = NULL;
-	stack->size = 0;
+	if (!c)
+		return (0);
+	c->numbers = NULL;
+	c->count = 0;
+	c->stg = ADAPTIVE;
+	c->bench = 0;
+	c->ops = (t_ops){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+	ft_stack_init(&c->a);
+	ft_stack_init(&c->b);
+	return (1);
 }
 
-void	*ft_to_stack(t_args *args, t_stack *stack)
+int	ft_to_stack(t_container *c)
 {
 	size_t	i;
 	t_node	*node;
 
 	i = 0;
-	while (i < args->count)
+	while (i < c->count)
 	{
-		node = ft_new_node(args->numbers[i]);
+		node = ft_new_node(c->numbers[i]);
 		if (!node)
-			return (NULL);
-		ft_lstadd_back(stack, node);
+			return (0);
+		ft_lstadd_back(&c->a, node);
 		i++;
 	}
-	return (stack);
+	return (1);
 }
 
 int	ft_has_duplicate(int *numbers, size_t size)

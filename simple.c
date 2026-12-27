@@ -38,13 +38,13 @@ static void	set_metadata(t_container *c, int *min_size)
 	if (!c)
 		return ;
 	c->algo = SIMPLE_ALGO;
-	if (c->args.strategy != ADAPTIVE)
+	if (c->stg != ADAPTIVE)
 		*min_size = 0;
 	else
 		*min_size = 3;
 }
 
-void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_container *c)
+void	simple_sort(t_container *c)
 {
 	t_node	*curr;
 	int		min;
@@ -53,23 +53,23 @@ void	simple_sort(t_stack *a, t_stack *b, t_ops *ops, t_container *c)
 	int	min_size;
 
 	set_metadata(c, &min_size);
-	if (!a->top || a->size < 2)
+	if (!c || !c->a.top || c->a.size < 2)
 		return ;
-	while (a->size > min_size)
+	while (c->a.size > min_size)
 	{
 		pos = 0;
-		get_min(a, &min, &pos);
-		rot = a->size - pos;
-		if (pos < a->size / 2)
+		get_min(&c->a, &min, &pos);
+		rot = c->a.size - pos;
+		if (pos < c->a.size / 2)
 			while (pos--)
-				ra(a, ops);
+				ra(&c->a, &c->ops);
 		else
 			while (rot--)
-				rra(a, ops);
-		pb(b, a, ops);
+				rra(&c->a, &c->ops);
+		pb(&c->b, &c->a, &c->ops);
 	}
-	if (a->size > 0)
-		sort_small_stack(a, ops);
-	while (b->size > 0)
-		pa(a, b, ops);
+	if (c->a.size > 0)
+		sort_small_stack(&c->a, &c->ops);
+	while (c->b.size > 0)
+		pa(&c->a, &c->b, &c->ops);
 }

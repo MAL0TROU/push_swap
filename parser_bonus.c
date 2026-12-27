@@ -39,7 +39,7 @@ static char	***ft_split_args_bonus(int argc, char **argv)
 	return (args);
 }
 
-static int	ft_validate_ints(char ***splited, t_args *args)
+static int	ft_validate_ints(char ***splited, t_container *c)
 {
 	size_t	i;
 	size_t	j;
@@ -55,7 +55,7 @@ static int	ft_validate_ints(char ***splited, t_args *args)
 		{
 			if (!ft_parse_int(splited[i][j], &tmp))
 				return (0);
-			args->count++;
+			c->count++;
 			j++;
 		}
 		i++;
@@ -63,7 +63,7 @@ static int	ft_validate_ints(char ***splited, t_args *args)
 	return (1);
 }
 
-static int	ft_fill_ints(char ***splited, t_args *args)
+static int	ft_fill_ints(char ***splited, t_container *c)
 {
 	size_t	i;
 	size_t	j;
@@ -76,17 +76,17 @@ static int	ft_fill_ints(char ***splited, t_args *args)
 		j = 0;
 		while (splited[i][j])
 		{
-			if (!ft_parse_int(splited[i][j], &args->numbers[k]))
+			if (!ft_parse_int(splited[i][j], &c->numbers[k]))
 				return (0);
 			k++;
 			j++;
 		}
 		i++;
 	}
-	return (!ft_has_duplicate(args->numbers, args->count));
+	return (!ft_has_duplicate(c->numbers, c->count));
 }
 
-int	ft_parse_bonus(int argc, char **argv, t_args *args)
+int	ft_parse_bonus(int argc, char **argv, t_container *c)
 {
 	char	***splited;
 
@@ -95,16 +95,16 @@ int	ft_parse_bonus(int argc, char **argv, t_args *args)
 	splited = ft_split_args_bonus(argc, argv);
 	if (!splited)
 		return (0);
-	if (!ft_validate_ints(splited, args))
+	if (!ft_validate_ints(splited, c))
 	{
 		free_tr((void ***)splited);
 		return (0);
 	}
-	args->numbers = malloc(sizeof(int) * args->count);
-	if (!args->numbers || !ft_fill_ints(splited, args))
+	c->numbers = malloc(sizeof(int) * c->count);
+	if (!c->numbers || !ft_fill_ints(splited, c))
 	{
-		free(args->numbers);
-		args->numbers = NULL;
+		free(c->numbers);
+		c->numbers = NULL;
 		free_tr((void ***)splited);
 		return (0);
 	}
