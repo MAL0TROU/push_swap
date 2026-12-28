@@ -87,7 +87,7 @@ static int	ft_checker(t_stack *a, t_stack *b, char *joined, int is_executed)
 	while (!ret && splited && splited[i] && is_executed)
 		is_executed = exec_op(splited[i++], a, b);
 	free_db((void **)splited);
-	return (!ret && is_executed);
+	return (!ret && is_executed && splited);
 }
 
 int	main(int argc, char **argv)

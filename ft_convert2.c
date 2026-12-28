@@ -1,17 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   conv_fd2.c                                         :+:      :+:    :+:   */
+/*   ft_convert2.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/25 16:15:24 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/27 16:20:24 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/28 12:47:07 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/28 12:47:11 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "conv.h"
-#include "str.h"
+#include "ft_convert.h"
 
 static int	ft_print_float(int fd, long long int_part,
 			long long mantissa, size_t pow)

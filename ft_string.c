@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   str.c                                              :+:      :+:    :+:   */
+/*   ft_string.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/07 11:58:06 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 12:04:40 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/28 12:22:13 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/28 12:22:15 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "str.h"
+#include "ft_string.h"
 
 int	ft_putstr(char *str)
 {
@@ -52,4 +52,19 @@ int	ft_dputchar(int fd, int c)
 	if (write(fd, &c, 1) != 1)
 		return (-1);
 	return (1);
+}
+
+char	*ft_strdup(const char *s)
+{
+	size_t	len;
+	char	*dup;
+
+	len = ft_strlen(s);
+	dup = (char *)malloc((len + 1) * sizeof(char));
+	if (!dup)
+		return (NULL);
+	dup[len] = '\0';
+	while (len--)
+		dup[len] = s[len];
+	return (dup);
 }

@@ -11,7 +11,6 @@
 /* ************************************************************************** */
 
 #include "bench.h"
-#include "gen_utils.h"
 
 void	make_bench(t_container *c)
 {

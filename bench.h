@@ -15,6 +15,7 @@
 
 # include "defs.h"
 # include "ft_dprintf.h"
+# include "gen_utils.h"
 
 void	make_bench(t_container *c);
 void	print_bench(double disorder, char *stg, char *comp, t_ops ops);

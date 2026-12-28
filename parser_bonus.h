@@ -14,7 +14,6 @@
 # define PARSER_BONUS_H
 
 # include "defs.h"
-# include "libft.h"
 # include "gen_utils.h"
 # include "stack_utils.h"
 

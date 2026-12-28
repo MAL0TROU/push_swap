@@ -1,16 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   ft_split.c                                         :+:      :+:    :+:   */
+/*   ft_string3.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/16 12:56:07 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/11/05 11:20:29 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/28 12:22:30 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/28 12:22:37 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "libft.h"
+#include "ft_string.h"
 
 static char	*set_part(char **part, char del, char *s_ptr)
 {
@@ -97,4 +97,9 @@ char	**ft_split(char const *s, char c)
 	}
 	parts[i] = NULL;
 	return (parts);
+}
+
+int	ft_isdigit(int c)
+{
+	return (c >= '0' && c <= '9');
 }

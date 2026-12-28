@@ -27,10 +27,10 @@
 
 typedef struct s_node
 {
-	int				val;
 	size_t			rank;
 	struct s_node	*prev;
 	struct s_node	*next;
+	int				val;
 }	t_node;
 
 typedef struct s_stack
@@ -73,15 +73,15 @@ typedef enum e_strategy
 
 typedef struct s_container
 {
+	t_ops		ops;
 	t_stack		a;
 	t_stack		b;
-	t_ops		ops;
-	t_algo		algo;
-	t_strategy	stg;
 	double		disorder;
-	int			*numbers;
 	size_t		count;
 	int			bench;
+	int			*numbers;
+	t_algo		algo;
+	t_strategy	stg;
 }	t_container;
 
 #endif

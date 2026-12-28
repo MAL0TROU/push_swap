@@ -1,17 +1,16 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   conv_fd.c                                          :+:      :+:    :+:   */
+/*   ft_convert.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/19 12:05:49 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 16:16:12 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/28 12:21:22 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/28 12:21:27 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "conv.h"
-#include "str.h"
+#include "ft_convert.h"
 
 static unsigned int	get_base_num_len(unsigned long n, unsigned int base)
 {

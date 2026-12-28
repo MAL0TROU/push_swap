@@ -13,8 +13,8 @@
 #ifndef FT_DPRINTF_H
 # define FT_DPRINTF_H
 
-# include "conv.h"
-# include "str.h"
+# include "ft_convert.h"
+# include "ft_string.h"
 # include <stdarg.h>
 # include <unistd.h>
 

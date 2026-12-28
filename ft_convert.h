@@ -1,20 +1,21 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   conv.h                                             :+:      :+:    :+:   */
+/*   ft_convert.h                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/06 16:42:53 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 16:08:30 by mhmichi          ###   ########.fr       */
+/*   Created: 2026/12/28 12:21:34 by mhmichi           #+#    #+#             */
+/*   Updated: 2026/12/28 12:21:56 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef CONV_H
-# define CONV_H
+#ifndef FT_CONVERT_H
+# define FT_CONVERT_H
 
 # include <limits.h>
 # include "ft_math.h"
+# include "ft_string.h"
 
 # define UHEX_BASE "0123456789ABCDEF"
 # define LHEX_BASE "0123456789abcdef"
