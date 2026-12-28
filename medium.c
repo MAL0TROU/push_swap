@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:56:15 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/27 14:12:06 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/28 15:22:59 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,17 +16,19 @@ static void	push_chunks(t_stack *a, t_stack *b, t_ops *ops, size_t num_chunks)
 {
 	size_t	chunk_index;
 	size_t	i;
+	size_t	chunk_size;
 
 	chunk_index = 0;
+	chunk_size = num_chunks;
 	while (chunk_index < num_chunks)
 	{
 		i = 0;
-		while (i < num_chunks)
+		while (i < chunk_size)
 		{
 			if (!a->top)
 				break ;
-			if (a->top->rank >= chunk_index * num_chunks
-				&& a->top->rank < (chunk_index + 1) * num_chunks)
+			if (a->top->rank >= chunk_index * chunk_size
+				&& a->top->rank < (chunk_index + 1) * chunk_size)
 			{
 				pb(b, a, ops);
 				i++;
