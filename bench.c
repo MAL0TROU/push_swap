@@ -43,9 +43,9 @@ void	print_bench(double disorder, char *stg, char *comp, t_ops ops)
 		ft_dprintf(2, "[bench] strategy: %s / %s\n", stg, comp);
 	else
 		ft_dprintf(2, "[bench] strategy: %s\n", stg);
-	ft_dprintf(2, "[bench] total_ops: %d\n", ops.total);
-	ft_dprintf(2, "[bench] sa: %d sb: %d ss: %d pa: %d pb: %d\n",
+	ft_dprintf(2, "[bench] total_ops: %u\n", ops.total);
+	ft_dprintf(2, "[bench] sa: %u sb: %u ss: %u pa: %u pb: %u\n",
 		ops.sa, ops.sb, ops.ss, ops.pa, ops.pb);
-	ft_dprintf(2, "[bench] ra: %d rb: %d rr: %d rra: %d rrb: %d rrr: %d\n",
+	ft_dprintf(2, "[bench] ra: %u rb: %u rr: %u rra: %u rrb: %u rrr: %u\n",
 		ops.ra, ops.rb, ops.rr, ops.rra, ops.rrb, ops.rrr);
 }

@@ -14,20 +14,21 @@
 
 void	ra(t_stack *stack)
 {
-	if (stack->size < 2)
-		return ;
-	stack->top = stack->top->next;
+	rotate(stack, NULL);
 }
 
 void	rb(t_stack *stack)
 {
-	if (stack->size < 2)
-		return ;
-	stack->top = stack->top->next;
+	rotate(stack, NULL);
 }
 
 void	rr(t_stack *stack_a, t_stack *stack_b)
 {
-	ra(stack_a);
-	rb(stack_b);
+	int	did_a;
+	int	did_b;
+
+	did_a = rotate(stack_a, NULL);
+	did_b = rotate(stack_b, NULL);
+	if (!did_a && !did_b)
+		return ;
 }

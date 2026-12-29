@@ -14,7 +14,6 @@
 # define GEN_UTILS_H
 
 # include "defs.h"
-# include "ft_string.h"
 
 void	free_tr(void ***ptr);
 void	free_db(void **ptr);

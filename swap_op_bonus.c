@@ -14,28 +14,21 @@
 
 void	sa(t_stack *stack)
 {
-	int	tmp_val;
-
-	if (stack->size < 2)
-		return ;
-	tmp_val = stack->top->val;
-	stack->top->val = stack->top->next->val;
-	stack->top->next->val = tmp_val;
+	swap(stack, NULL);
 }
 
 void	sb(t_stack *stack)
 {
-	int	tmp_val;
-
-	if (stack->size < 2)
-		return ;
-	tmp_val = stack->top->val;
-	stack->top->val = stack->top->next->val;
-	stack->top->next->val = tmp_val;
+	swap(stack, NULL);
 }
 
 void	ss(t_stack *stack_a, t_stack *stack_b)
 {
-	sa(stack_a);
-	sb(stack_b);
+	int	did_a;
+	int	did_b;
+
+	did_a = swap(stack_a, NULL);
+	did_b = swap(stack_b, NULL);
+	if (!did_a && !did_b)
+		return ;
 }

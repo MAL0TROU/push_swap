@@ -29,7 +29,10 @@ static int	ft_strategy_extractor(const char *str, t_container *c)
 	else if (ft_parse_int(str, &tmp))
 		c->count++;
 	else
+	{
+		c->stg = INVALID_STG;
 		return (0);
+	}
 	return (1);
 }
 

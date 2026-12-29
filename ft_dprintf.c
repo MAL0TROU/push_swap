@@ -39,9 +39,9 @@ static int	parse(int fd, char *format, va_list *ap)
 	else if (*(format + 1) == PTR)
 		return (ft_dputptr(fd, va_arg(*ap, unsigned long)));
 	else if (*(format + 1) == LHEX)
-		return (ft_duiputnbr_base(fd, va_arg(*ap, unsigned long), LHEX_BASE));
+		return (ft_duiputnbr_base(fd, va_arg(*ap, unsigned int), LHEX_BASE));
 	else if (*(format + 1) == UHEX)
-		return (ft_duiputnbr_base(fd, va_arg(*ap, unsigned long), UHEX_BASE));
+		return (ft_duiputnbr_base(fd, va_arg(*ap, unsigned int), UHEX_BASE));
 	else if (*(format + 1) == FLOAT)
 		return (ft_dfputnbr(fd, va_arg(*ap, double), FLOAT_PREC));
 	else if (*(format + 1) == PERCENT)
@@ -73,14 +73,17 @@ int	ft_dprintf(int fd, const char *format, ...)
 	int		ret;
 
 	bytes = 0;
-	if (!format || read(fd, NULL, 0) == -1)
+	if (!format || fd < 0)
 		return (-1);
 	va_start(ap, format);
 	while (*format)
 	{
 		ret = print(fd, (char **)&format, &ap);
 		if (ret == -1)
+		{
+			va_end(ap);
 			return (ret);
+		}
 		bytes += ret;
 	}
 	va_end(ap);

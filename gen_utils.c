@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "gen_utils.h"
+#include "ft_string.h"
 
 void	free_tr(void ***ptr)
 {
@@ -21,7 +22,6 @@ void	free_tr(void ***ptr)
 	i = 0;
 	while (ptr[i])
 		free_db(ptr[i++]);
-	free_db(ptr[i]);
 	free(ptr);
 }
 
@@ -39,13 +39,15 @@ void	free_db(void **ptr)
 
 double	compute_disorder(t_stack *a)
 {
-	int		mistakes;
-	int		total_pairs;
+	size_t	mistakes;
+	size_t	total_pairs;
 	t_node	*curr_i;
 	t_node	*curr_j;
 
 	mistakes = 0;
 	total_pairs = 0;
+	if (a->size == 1)
+		total_pairs++;
 	curr_i = a->top;
 	while (a->size > 0 && curr_i->next != a->top)
 	{

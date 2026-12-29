@@ -13,7 +13,7 @@
 #ifndef STACK_UTILS_H
 # define STACK_UTILS_H
 
-# include "gen_utils.h"
+# include "defs.h"
 
 void	sort_small_stack(t_stack *s, t_ops *ops);
 void	rank_elements(t_stack *s);

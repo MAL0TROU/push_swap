@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "push_swap.h"
 #include "algos.h"
 
 static void	sort(t_container *c)
@@ -37,7 +36,7 @@ static void	sort(t_container *c)
 static int	clean_up(t_container *c)
 {
 	if (!c)
-		return (-1);
+		return (1);
 	ft_lstclear(&c->a);
 	ft_lstclear(&c->b);
 	if (c->numbers)
@@ -48,22 +47,23 @@ static int	clean_up(t_container *c)
 static int	clean_up_err(t_container *c)
 {
 	clean_up(c);
-	return (write(2, "Error\n", 6));
+	write(2, "Error\n", 6);
+	return (1);
 }
 
 static int	setup(int argc, char **argv, t_container *c)
 {
 	if (!c)
-		return (-1);
+		return (0);
 	if (!ft_init_container(c))
-		return (-1);
+		return (0);
 	if (!ft_parse_args(argc, argv, c))
-		return (-1);
+		return (0);
 	if (!ft_to_stack(c))
-		return (-1);
+		return (0);
 	c->disorder = compute_disorder(&c->a);
 	rank_elements(&c->a);
-	return (0);
+	return (1);
 }
 
 int	main(int argc, char *argv[])
@@ -71,8 +71,8 @@ int	main(int argc, char *argv[])
 	t_container	container;
 
 	if (argc <= 1)
-		return (-1);
-	if (setup(argc, argv, &container) || !container.a.top)
+		return (0);
+	if (!setup(argc, argv, &container) || !container.a.top)
 		return (clean_up_err(&container));
 	if (container.disorder == 0.0f)
 		return (clean_up(&container));

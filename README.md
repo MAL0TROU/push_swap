@@ -20,7 +20,7 @@ We have two stacks, `a` and `b`, that can be manipulated using the following ope
 - `rrr` : `rra` and `rrb` at the same time.
 
 And we must implement 4 different strategies to sort them:
-- Simple: sort stack `a` using an **$\mathcal{O}(n)$** algorithm.
+- Simple: sort stack `a` using an **$\mathcal{O}(n^2)$** algorithm.
 - Medium: sort stack `a` using an **$\mathcal{O}(n\sqrt{n})$** algorithm.
 - Complex: sort stack `a` using an **$\mathcal{O}(n \log n)$** algorithm.
 - Adaptive: choose a strategy based on the disorder value.
@@ -40,22 +40,81 @@ function compute_disorder(stack a):
 The set of integer values and strategy selected are going to be provided for the program as command line arguments.
 
 ## Algorithms chosen
-### Selection sort: $\mathcal{O}(n^2)$
-### Chunk-based sort: $\mathcal{O}(n \sqrt n)$
-### Radix sort: $\mathcal{O}(n \log n)$
-# Instructions
-As always, this project has a makefile. \
-To use this program take the following commands into account:
-- `make` or `make all`: compiles and assembles the `push_swap` program.
-- `make bonus`: compiles and assembles the `checker` program.
-- `make clean`: removes all object files generated after the compilation process.
-- `make fclean`: runs `clean` and removes the binary files.
-- `make re`: runs `fclean` then `all`\
-To execute the `push_swap` program:\
-```./push_swap <set of integers> <flags>```\
-*NOTE: The order of the arguments does not matter as long as there are no invalid arguments.*
+### Selection sort — $\mathcal{O}(n^2)$
+Implemented in `simple.c`. Repeatedly locates the minimum value in stack `a`, rotates it to the top using the shorter direction (`ra` or `rra`), and pushes it to stack `b` with `pb`. In adaptive mode, it leaves the 3 largest elements in stack `a`, sorts them with `sort_small_stack`, and pushes everything back with `pa`.
 
-# Ressources
+*Why it was chosen:* It was recommended by peers and is one of the simplest $\mathcal{O}(n^2)$ sorting algorithms to implement cleanly with two stacks, while still performing well on very small or nearly sorted inputs.
+
+### Chunk-based sort — $\mathcal{O}(n\sqrt{n})$
+Implemented in `medium.c`. Splits the ranked elements (`0` to `n - 1`) into $\lceil\sqrt{n}\rceil$ chunks, pushes each chunk from stack `a` to stack `b` (`pb`/`ra`), then repeatedly locates the maximum value in stack `b`, rotates it to the top (`rb`/`rrb`), and pushes it back to stack `a` (`pa`).
+
+*Why it was chosen:* Suggested by peers as the most straightforward way to hit $\mathcal{O}(n\sqrt{n})$ on `push_swap` without complicated heuristics—rank-based chunking maps naturally onto stack rotations and pushes.
+
+### Radix sort — $\mathcal{O}(n \log n)$
+Implemented in `complex.c`. Uses binary LSD radix sort on each element's normalized rank (`0` to `n - 1`). For each bit position from least significant to most significant, elements with bit `1` are rotated in `a` (`ra`) and elements with bit `0` are pushed to `b` (`pb`), then all elements in `b` are pushed back to `a` (`pa`).
+
+*Why it was chosen:* Recommended by peers because binary radix sort on normalized ranks is remarkably simple, predictable, and easy to debug compared to other $\mathcal{O}(n \log n)$ algorithms on two stacks.
+
+### Adaptive mode
+Default strategy when no flag is specified. Chooses the algorithm based on stack size and initial disorder:
+- `size <= 3`: direct small-stack sort (`sort_small_stack`)
+- `disorder < 0.2` or `size <= 5`: Selection sort (`simple_sort`)
+- `disorder < 0.5`: Chunk-based sort (`medium_sort`)
+- `disorder >= 0.5`: Radix sort (`complex_sort`)
+
+# Instructions
+## Compilation
+This project includes a `Makefile` with the following targets:
+- `make` or `make all`: compiles the `push_swap` program.
+- `make bonus`: compiles the `checker` program.
+- `make clean`: removes all object files.
+- `make fclean`: runs `clean` and removes the `push_swap` and `checker` binaries.
+- `make re`: runs `fclean` followed by `all`.
+
+## Usage
+```bash
+./push_swap <set of integers> [flags]
+```
+*Note: Argument order does not matter as long as all arguments are valid. Quoted space-separated lists of integers are also supported (e.g., `./push_swap "3 2 1"`).*
+
+### Flags
+| Flag | Description |
+| --- | --- |
+| `--simple` | Force Selection sort ($\mathcal{O}(n^2)$). |
+| `--medium` | Force Chunk-based sort ($\mathcal{O}(n\sqrt{n})$). |
+| `--complex` | Force Radix sort ($\mathcal{O}(n \log n)$). |
+| `--adaptive` | Automatically select the strategy based on disorder and size (default). |
+| `--bench` | Print disorder percentage, strategy, total operations, and per-operation counts to `stderr`. |
+
+### Examples
+```bash
+# Sort with the default adaptive strategy
+./push_swap 4 2 5 1 3
+
+# Sort using a specific strategy and print benchmark stats to stderr
+./push_swap --complex --bench "42 -5 100 0 7"
+
+# Verify push_swap output with the bonus checker
+ARG="4 67 3 87 23"
+./push_swap $ARG | ./checker $ARG
+```
+
+## Bonus: `checker`
+The `checker` binary takes the same integer arguments (without strategy flags), reads stack operations from `stdin` (one per line), executes them, and prints:
+- `OK` if stack `a` is sorted in ascending order and stack `b` is empty.
+- `KO` otherwise.
+- `Error` (to `stderr`) on invalid integers, duplicates, or unknown/malformed operations.
+
+## Error Handling
+Both `push_swap` and `checker` print `Error` to `stderr` for:
+- Non-integer arguments or integer overflow (`< INT_MIN` or `> INT_MAX`).
+- Duplicate integers.
+- Empty or whitespace-only arguments.
+- Invalid flags (in `push_swap`) or invalid operations (in `checker`).
+
+# Resources
 - [Algorithmic complexity](https://viterbi-web.usc.edu/~adamchik/15-121/lectures/Algorithmic%20Complexity/complexity.html)
+- [Radix sort](https://en.wikipedia.org/wiki/Radix_sort)
+- [Selection sort](https://en.wikipedia.org/wiki/Selection_sort)
 
 

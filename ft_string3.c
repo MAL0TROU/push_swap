@@ -19,8 +19,6 @@ static char	*set_part(char **part, char del, char *s_ptr)
 	while (*s_ptr && *s_ptr == del)
 		s_ptr++;
 	holder = s_ptr;
-	if (!holder)
-		return (NULL);
 	s_ptr = ft_strchr(s_ptr, del);
 	if (!s_ptr)
 	{
@@ -48,7 +46,7 @@ static size_t	get_nparts(char *s, char c, size_t len)
 
 	i = 0;
 	nparts = 1;
-	while (s[i] == c && s[i])
+	while (s[i] && s[i] == c)
 		i++;
 	if (!s[i])
 		return (0);
@@ -97,9 +95,4 @@ char	**ft_split(char const *s, char c)
 	}
 	parts[i] = NULL;
 	return (parts);
-}
-
-int	ft_isdigit(int c)
-{
-	return (c >= '0' && c <= '9');
 }

@@ -13,7 +13,7 @@
 #ifndef PARSER_H
 # define PARSER_H
 
-# include "defs.h"
+# include "ft_string.h"
 # include "gen_utils.h"
 # include "stack_utils.h"
 

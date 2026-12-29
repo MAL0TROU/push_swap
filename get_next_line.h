@@ -14,7 +14,6 @@
 # define GET_NEXT_LINE_H
 
 # include <stdlib.h>
-# include <sys/types.h>
 # include <unistd.h>
 
 # ifndef BUFFER_SIZE

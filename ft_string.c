@@ -12,27 +12,6 @@
 
 #include "ft_string.h"
 
-int	ft_putstr(char *str)
-{
-	ssize_t	expected;
-	ssize_t	resulted;
-
-	if (!str)
-		str = "(null)";
-	expected = ft_strlen(str);
-	resulted = write(1, str, expected);
-	if (resulted != expected)
-		return (-1);
-	return (resulted);
-}
-
-int	ft_putchar(int c)
-{
-	if (write(1, &c, 1) != 1)
-		return (-1);
-	return (1);
-}
-
 int	ft_dputstr(int fd, char *str)
 {
 	ssize_t	expected;

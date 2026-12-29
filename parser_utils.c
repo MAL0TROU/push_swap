@@ -18,7 +18,7 @@ static int	ft_overflow_check(long num, char c, int sign)
 
 	limit = INT_MAX;
 	if (sign < 0)
-		limit = -(long)INT_MIN;
+		limit = -(long long)INT_MIN;
 	if (num > limit / 10 || (num == limit / 10 && c - '0' > limit % 10))
 		return (1);
 	return (0);
@@ -61,6 +61,6 @@ int	ft_parse_int(const char *str, int *value)
 	}
 	if (*digits)
 		return (0);
-	*value = ft_atoi(str);
+	*value = res * sign;
 	return (1);
 }

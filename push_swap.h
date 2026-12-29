@@ -13,11 +13,9 @@
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# include "defs.h"
 # include "parser.h"
 # include "bench.h"
-# include "gen_utils.h"
-# include "stack_utils.h"
+# include "ops.h"
 
 void	sa(t_stack *stack, t_ops *ops);
 void	sb(t_stack *stack, t_ops *ops);

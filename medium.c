@@ -67,7 +67,7 @@ static void	sort(t_stack *a, t_stack *b, t_ops *ops)
 	size_t	pos;
 	size_t	rot;
 
-	if (!b->top || b->size < 2)
+	if (!b->top)
 		return ;
 	while (b->size > 0)
 	{
@@ -81,7 +81,6 @@ static void	sort(t_stack *a, t_stack *b, t_ops *ops)
 			while (rot--)
 				rrb(b, ops);
 		pa(a, b, ops);
-		pos = 0;
 	}
 }
 
@@ -89,6 +88,8 @@ void	medium_sort(t_container *c)
 {
 	size_t	num_chunks;
 
+	if (!c || !c->a.top || c->a.size < 2)
+		return ;
 	c->algo = MEDIUM_ALGO;
 	num_chunks = ft_sqrt(c->a.size);
 	if (num_chunks * num_chunks < c->a.size)

@@ -111,17 +111,3 @@ int	ft_parse_bonus(int argc, char **argv, t_container *c)
 	free_tr((void ***)splited);
 	return (1);
 }
-
-void	ft_clear_stack(t_stack *stack)
-{
-	t_node	*cur;
-
-	if (!stack)
-		return ;
-	while (stack->top)
-	{
-		cur = stack->top;
-		ft_lst_rmv(stack, cur);
-		free(cur);
-	}
-}

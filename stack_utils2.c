@@ -15,6 +15,8 @@
 
 static void	sort_two_stack(t_stack *s, t_ops *ops)
 {
+	if (!s || !ops || s->size != 2)
+		return ;
 	if (s->top->val > s->top->next->val)
 		sa(s, ops);
 }

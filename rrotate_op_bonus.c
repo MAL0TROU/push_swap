@@ -14,20 +14,21 @@
 
 void	rra(t_stack *stack)
 {
-	if (!stack || !stack->top)
-		return ;
-	stack->top = stack->top->prev;
+	rrotate(stack, NULL);
 }
 
 void	rrb(t_stack *stack)
 {
-	if (!stack || !stack->top)
-		return ;
-	stack->top = stack->top->prev;
+	rrotate(stack, NULL);
 }
 
 void	rrr(t_stack *stack_a, t_stack *stack_b)
 {
-	rra(stack_a);
-	rrb(stack_b);
+	int	did_a;
+	int	did_b;
+
+	did_a = rrotate(stack_a, NULL);
+	did_b = rrotate(stack_b, NULL);
+	if (!did_a && !did_b)
+		return ;
 }

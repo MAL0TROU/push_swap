@@ -14,34 +14,35 @@
 
 void	sa(t_stack *stack, t_ops *ops)
 {
-	int	tmp_val;
-
-	if (stack->size < 2)
+	if (!swap(stack, ops))
 		return ;
-	tmp_val = stack->top->val;
-	stack->top->val = stack->top->next->val;
-	stack->top->next->val = tmp_val;
+	if (ops)
+		ops->sa++;
 	write(1, "sa\n", 3);
-	ops->sa++;
-	ops->total++;
 }
 
 void	sb(t_stack *stack, t_ops *ops)
 {
-	int	tmp_val;
-
-	if (stack->size < 2)
+	if (!swap(stack, ops))
 		return ;
-	tmp_val = stack->top->val;
-	stack->top->val = stack->top->next->val;
-	stack->top->next->val = tmp_val;
+	if (ops)
+		ops->sb++;
 	write(1, "sb\n", 3);
-	ops->sb++;
-	ops->total++;
 }
 
 void	ss(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
 {
-	sa(stack_a, ops);
-	sb(stack_b, ops);
+	int	did_a;
+	int	did_b;
+
+	did_a = swap(stack_a, NULL);
+	did_b = swap(stack_b, NULL);
+	if (!did_a && !did_b)
+		return ;
+	if (ops)
+	{
+		ops->ss++;
+		ops->total++;
+	}
+	write(1, "ss\n", 3);
 }

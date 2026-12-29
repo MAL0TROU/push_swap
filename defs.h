@@ -16,7 +16,6 @@
 # include <unistd.h>
 # include <limits.h>
 # include <stdlib.h>
-# include <stdio.h>
 
 # define SPACE ' '
 # define BENCH_ARG "--bench"
@@ -59,7 +58,8 @@ typedef enum e_algo
 {
 	SIMPLE_ALGO,
 	MEDIUM_ALGO,
-	COMPLEX_ALGO
+	COMPLEX_ALGO,
+	NONE
 }	t_algo;
 
 typedef enum e_strategy

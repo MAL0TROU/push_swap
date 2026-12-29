@@ -14,26 +14,35 @@
 
 void	ra(t_stack *stack, t_ops *ops)
 {
-	if (stack->size < 2)
+	if (!rotate(stack, ops))
 		return ;
-	stack->top = stack->top->next;
+	if (ops)
+		ops->ra++;
 	write(1, "ra\n", 3);
-	ops->ra++;
-	ops->total++;
 }
 
 void	rb(t_stack *stack, t_ops *ops)
 {
-	if (stack->size < 2)
+	if (!rotate(stack, ops))
 		return ;
-	stack->top = stack->top->next;
+	if (ops)
+		ops->rb++;
 	write(1, "rb\n", 3);
-	ops->rb++;
-	ops->total++;
 }
 
 void	rr(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
 {
-	ra(stack_a, ops);
-	rb(stack_b, ops);
+	int	did_a;
+	int	did_b;
+
+	did_a = rotate(stack_a, NULL);
+	did_b = rotate(stack_b, NULL);
+	if (!did_a && !did_b)
+		return ;
+	if (ops)
+	{
+		ops->rr++;
+		ops->total++;
+	}
+	write(1, "rr\n", 3);
 }

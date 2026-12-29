@@ -14,26 +14,35 @@
 
 void	rra(t_stack *stack, t_ops *ops)
 {
-	if (!stack || !stack->top)
+	if (!rrotate(stack, ops))
 		return ;
-	stack->top = stack->top->prev;
+	if (ops)
+		ops->rra++;
 	write(1, "rra\n", 4);
-	ops->rra++;
-	ops->total++;
 }
 
 void	rrb(t_stack *stack, t_ops *ops)
 {
-	if (!stack || !stack->top)
+	if (!rrotate(stack, ops))
 		return ;
-	stack->top = stack->top->prev;
+	if (ops)
+		ops->rrb++;
 	write(1, "rrb\n", 4);
-	ops->rrb++;
-	ops->total++;
 }
 
 void	rrr(t_stack *stack_a, t_stack *stack_b, t_ops *ops)
 {
-	rra(stack_a, ops);
-	rrb(stack_b, ops);
+	int	did_a;
+	int	did_b;
+
+	did_a = rrotate(stack_a, NULL);
+	did_b = rrotate(stack_b, NULL);
+	if (!did_a && !did_b)
+		return ;
+	if (ops)
+	{
+		ops->rrr++;
+		ops->total++;
+	}
+	write(1, "rrr\n", 4);
 }

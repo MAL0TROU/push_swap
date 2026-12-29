@@ -13,12 +13,12 @@
 #ifndef PARSER_BONUS_H
 # define PARSER_BONUS_H
 
-# include "defs.h"
+# include "ft_string.h"
+
 # include "gen_utils.h"
 # include "stack_utils.h"
 
 int		ft_parse_bonus(int argc, char **argv, t_container *c);
-void	ft_clear_stack(t_stack *stack);
 int		ft_init_container(t_container *c);
 int		ft_to_stack(t_container *c);
 int		ft_has_duplicate(int *numbers, size_t size);

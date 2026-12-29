@@ -32,6 +32,8 @@ void	complex_sort(t_container *c)
 	size_t	len;
 	size_t	bits;
 
+	if (!c || !c->a.top || c->a.size < 2)
+		return ;
 	c->algo = COMPLEX_ALGO;
 	bits = get_bits(c->a.size - 1);
 	i = 0;

@@ -27,11 +27,16 @@ static unsigned int	get_base_num_len(unsigned long n, unsigned int base)
 
 int	ft_dputptr(int fd, unsigned long n)
 {
+	int	ret;
+
 	if (n == 0)
 		return (ft_dputstr(fd, "(nil)"));
 	if (ft_dputstr(fd, "0x") == -1)
 		return (-1);
-	return (ft_dulputnbr_base(fd, n, LHEX_BASE) + 2);
+	ret = ft_dulputnbr_base(fd, n, LHEX_BASE);
+	if (ret == -1)
+		return (ret);
+	return (ret + 2);
 }
 
 int	ft_dllputnbr(int fd, long long n)

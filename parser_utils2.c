@@ -20,9 +20,9 @@ int	ft_init_container(t_container *c)
 	c->numbers = NULL;
 	c->count = 0;
 	c->stg = ADAPTIVE;
+	c->algo = NONE;
 	c->bench = 0;
 	c->ops = (t_ops){0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
-	c->a.top = NULL;
 	c->a = (t_stack){NULL, 0};
 	c->b = (t_stack){NULL, 0};
 	return (1);

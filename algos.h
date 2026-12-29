@@ -13,8 +13,6 @@
 #ifndef ALGOS_H
 # define ALGOS_H
 
-# include "defs.h"
-# include "ft_math.h"
 # include "push_swap.h"
 
 void	simple_sort(t_container *c);

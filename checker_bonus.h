@@ -13,9 +13,14 @@
 #ifndef CHECKER_BONUS_H
 # define CHECKER_BONUS_H
 
-# include "defs.h"
 # include "parser_bonus.h"
+# include "ft_string.h"
 # include "get_next_line.h"
+# include "gen_utils.h"
+# include "ops.h"
+
+int	exec_op(char *op, t_stack *a, t_stack *b);
+int	ft_checker(t_stack *a, t_stack *b, char *joined, int is_executed);
 
 void	sa(t_stack *stack);
 void	sb(t_stack *stack);
