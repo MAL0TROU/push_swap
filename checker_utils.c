@@ -41,15 +41,15 @@ int	exec_op(char *op, t_stack *a, t_stack *b)
 	return (1);
 }
 
-static int	execute(t_stack *a, t_stack *b, char **ops, int *is_executed)
+static int	execute(t_stack *a, t_stack *b, char **ops, int is_executed)
 {
 	int	i;
 
 	i = 0;
-	while (ops && ops[i] && *is_executed)
-		*is_executed = exec_op(ops[i++], a, b);
+	while (ops && ops[i] && is_executed)
+		is_executed = exec_op(ops[i++], a, b);
 	free_db((void **)ops);
-	return (*is_executed && ops);
+	return (is_executed && ops);
 }
 
 int	ft_checker(t_stack *a, t_stack *b, char *joined, int is_executed)
@@ -74,5 +74,5 @@ int	ft_checker(t_stack *a, t_stack *b, char *joined, int is_executed)
 	splited = ft_split(joined, '\n');
 	free(joined);
 	free(ret);
-	return (!ret && execute(a, b, splited, &is_executed));
+	return (!ret && execute(a, b, splited, is_executed));
 }

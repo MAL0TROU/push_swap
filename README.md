@@ -62,6 +62,16 @@ Default strategy when no flag is specified. Chooses the algorithm based on stack
 - `disorder < 0.5`: Chunk-based sort (`medium_sort`)
 - `disorder >= 0.5`: Radix sort (`complex_sort`)
 
+## Collaborators contributions
+Both collaborators contributed meaningfully to the project. Everything was done by us, so we understand every line of our code.
+- Parser: `both`
+- Operations: `both`
+- Stack implementation: `oayache`
+- Checker: `both`
+- Bench: `mhmichi`
+- Algorithms: `both`
+- Everything else: `both`
+
 # Instructions
 ## Compilation
 This project includes a `Makefile` with the following targets:
@@ -113,8 +123,13 @@ Both `push_swap` and `checker` print `Error` to `stderr` for:
 - Invalid flags (in `push_swap`) or invalid operations (in `checker`).
 
 # Resources
-- [Algorithmic complexity](https://viterbi-web.usc.edu/~adamchik/15-121/lectures/Algorithmic%20Complexity/complexity.html)
+- [Algorithmic complexity](https://viterbi-web.usc.edu/~adamchik/15-121/lectures)
+- [Analysis of algorithms](https://en.wikipedia.org/wiki/Analysis_of_algorithms)
 - [Radix sort](https://en.wikipedia.org/wiki/Radix_sort)
 - [Selection sort](https://en.wikipedia.org/wiki/Selection_sort)
 
-
+# AI usage:
+AI was definitely used in this project but its usage was limited and strictly restricted to:
+- Understanding algorithm complextiy
+- Understanding sorting algorithms
+- Help draft this `README.md`

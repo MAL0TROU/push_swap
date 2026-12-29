@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 14:05:10 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/26 18:23:13 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/29 13:30:17 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static int	ft_strategy_extractor(const char *str, t_container *c)
 {
 	int			tmp;
 
-	if (ft_strcmp(str, BENCH_ARG) == 0)
+	if (!c->bench && ft_strcmp(str, BENCH_ARG) == 0)
 		c->bench = 1;
 	else if (ft_strcmp(str, SIMP_ARG) == 0)
 		c->stg = SIMPLE;

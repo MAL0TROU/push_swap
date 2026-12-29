@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 23:25:41 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/26 23:25:41 by oayache          ###   ########.fr       */
+/*   Updated: 2026/12/29 15:10:12 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,9 @@
 # include "gen_utils.h"
 # include "ops.h"
 
-int	exec_op(char *op, t_stack *a, t_stack *b);
-int	ft_checker(t_stack *a, t_stack *b, char *joined, int is_executed);
-
+int		exec_op(char *op, t_stack *a, t_stack *b);
+int		ft_checker(t_stack *a, t_stack *b, char *joined, int is_executed);
+// update
 void	sa(t_stack *stack);
 void	sb(t_stack *stack);
 void	ss(t_stack *stack_a, t_stack *stack_b);
