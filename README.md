@@ -130,6 +130,6 @@ Both `push_swap` and `checker` print `Error` to `stderr` for:
 
 # AI usage:
 AI was definitely used in this project but its usage was limited and strictly restricted to:
-- Understanding algorithm complextiy
+- Understanding algorithmic complextiy
 - Understanding sorting algorithms
 - Help draft this `README.md`
