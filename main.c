@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:29:26 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/26 18:40:38 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/30 15:54:18 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,9 +24,9 @@ static void	sort(t_container *c)
 	{
 		if (c->a.size <= 3)
 			sort_small_stack(&c->a, &c->ops);
-		else if (c->disorder < .2f || c->a.size <= 5)
+		else if (c->disorder < 0.2 || c->a.size <= 5)
 			simple_sort(c);
-		else if (c->disorder < .5f)
+		else if (c->disorder < 0.5)
 			medium_sort(c);
 		else
 			complex_sort(c);
@@ -74,8 +74,12 @@ int	main(int argc, char *argv[])
 		return (0);
 	if (!setup(argc, argv, &container) || !container.a.top)
 		return (clean_up_err(&container));
-	if (container.disorder == 0.0f)
+	if (container.disorder == 0.0)
+	{
+		if (container.bench)
+			make_bench(&container);
 		return (clean_up(&container));
+	}
 	sort(&container);
 	if (container.bench)
 		make_bench(&container);

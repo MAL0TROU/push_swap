@@ -10,7 +10,6 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "stack_utils.h"
 #include "push_swap.h"
 
 static void	sort_two_stack(t_stack *s, t_ops *ops)

@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 23:25:41 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/29 15:13:15 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/30 14:47:04 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 # define CHECKER_BONUS_H
 
 # include "parser_bonus.h"
-# include "ft_string.h"
 # include "get_next_line.h"
-# include "gen_utils.h"
 # include "ops.h"
 
 int		exec_op(char *op, t_stack *a, t_stack *b);

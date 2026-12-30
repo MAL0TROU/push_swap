@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 23:25:41 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/27 16:15:00 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/30 14:46:21 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 # define PARSER_BONUS_H
 
 # include "ft_string.h"
-
 # include "gen_utils.h"
-# include "stack_utils.h"
 
 int		ft_parse_bonus(int argc, char **argv, t_container *c);
 int		ft_init_container(t_container *c);

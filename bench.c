@@ -6,11 +6,12 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:30:37 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/26 17:31:47 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/30 16:10:22 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "bench.h"
+#include "ft_dprintf.h"
 
 void	make_bench(t_container *c)
 {

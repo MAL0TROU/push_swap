@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 14:39:48 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/25 16:08:15 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/30 15:49:57 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,7 @@
 # define FT_DPRINTF_H
 
 # include "ft_convert.h"
-# include "ft_string.h"
 # include <stdarg.h>
-# include <unistd.h>
 
 # define CHAR 'c'
 # define STRING 's'
@@ -29,7 +27,7 @@
 # define FLOAT 'f'
 # define PERCENT '%'
 # define CHARSET "fcspdiuxX%"
-# define FLOAT_PREC 2
+# define FLOAT_PREC 10
 
 int	ft_dprintf(int fd, const char *format, ...);
 

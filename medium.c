@@ -6,11 +6,12 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 11:56:15 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/28 15:22:59 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/30 14:50:17 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "algos.h"
+#include "ft_math.h"
 
 static void	push_chunks(t_stack *a, t_stack *b, t_ops *ops, size_t num_chunks)
 {

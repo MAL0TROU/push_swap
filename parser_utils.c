@@ -6,15 +6,15 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 14:03:20 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/26 17:38:36 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/30 16:02:36 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "parser.h"
 
-static int	ft_overflow_check(long num, char c, int sign)
+static int	ft_overflow_check(long long num, char c, int sign)
 {
-	long	limit;
+	long long	limit;
 
 	limit = INT_MAX;
 	if (sign < 0)
@@ -43,7 +43,7 @@ static const char	*ft_int_start(const char *str, int *sign)
 int	ft_parse_int(const char *str, int *value)
 {
 	const char	*digits;
-	long		res;
+	long long	res;
 	int			sign;
 
 	if (!str)
