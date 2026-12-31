@@ -6,13 +6,13 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 12:21:22 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/30 16:10:09 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/31 10:50:30 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_convert.h"
 
-static unsigned int	get_base_num_len(unsigned long n, unsigned int base)
+static unsigned int	get_base_num_len(size_t n, unsigned int base)
 {
 	int	l;
 
@@ -86,7 +86,7 @@ int	ft_duiputnbr_base(int fd, unsigned int n, char *base)
 	return (ft_dputstr(fd, result));
 }
 
-int	ft_dulputnbr_base(int fd, unsigned long n, char *base)
+int	ft_dulputnbr_base(int fd, size_t n, char *base)
 {
 	size_t	base_len;
 	size_t	size;

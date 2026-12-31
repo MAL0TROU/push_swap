@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 21:36:41 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/19 12:38:35 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/31 10:53:18 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,6 +44,8 @@ static int	parse(int fd, char *format, va_list *ap)
 		return (ft_duiputnbr_base(fd, va_arg(*ap, unsigned int), UHEX_BASE));
 	else if (*(format + 1) == FLOAT)
 		return (ft_dfputnbr(fd, va_arg(*ap, double), FLOAT_PREC));
+	else if (*(format + 1) == SIZE_T)
+		return (ft_dulputnbr_base(fd, va_arg(*ap, size_t), DEC_BASE));
 	else if (*(format + 1) == PERCENT)
 		return (ft_dputchar(fd, '%'));
 	return (-1);
