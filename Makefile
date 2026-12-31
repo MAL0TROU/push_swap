@@ -1,3 +1,5 @@
+CC=cc
+
 NAME = push_swap
 
 SRC = ops.c gen_utils.c medium.c push_op.c rotate_op.c stack_utils.c stack_utils2.c swap_op.c bench.c main.c parser.c rrotate_op.c complex.c simple.c ft_dprintf.c ft_convert.c ft_convert2.c ft_string.c ft_string2.c ft_string3.c ft_math.c parser_utils.c parser_utils2.c
@@ -19,18 +21,18 @@ HEADERS_BONUS = parser.h checker_bonus.h defs.h ops.h gen_utils.h get_next_line.
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	cc $(CFLAGS) $(OBJS) -o $@
+	$(CC) $(CFLAGS) $(OBJS) -o $@
 
 bonus: $(BONUS_NAME)
 
 $(BONUS_NAME): $(BONUS_OBJS)
-	cc $(CFLAGS) $(BONUS_OBJS) -o $@ -g
+	$(CC) $(CFLAGS) $(BONUS_OBJS) -o $@
 
 %_man.o: %.c $(HEADERS)
-	cc $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 %_bon.o: %.c $(HEADERS_BONUS)
-	cc $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGS) -c $< -o $@
 
 fclean: clean
 	rm -f $(NAME) $(BONUS_NAME)
