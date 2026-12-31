@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 14:39:48 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/30 15:49:57 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/31 10:36:50 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@
 # define FLOAT 'f'
 # define PERCENT '%'
 # define CHARSET "fcspdiuxX%"
-# define FLOAT_PREC 10
+# define FLOAT_PREC 2
 
 int	ft_dprintf(int fd, const char *format, ...);
 
