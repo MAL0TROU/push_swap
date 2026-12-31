@@ -6,7 +6,7 @@
 /*   By: oayache <oayache@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/29 01:00:00 by oayache           #+#    #+#             */
-/*   Updated: 2026/12/30 16:34:54 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/31 13:44:48 by oayache          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,10 +71,9 @@ int	ft_checker(t_stack *a, t_stack *b, char *joined, int is_executed)
 		joined = temp;
 		ret = get_next_line(0);
 	}
-	splited = ft_split(joined, '\n');
+	if (!ret)
+		splited = ft_split(joined, '\n');
 	free(joined);
-	if (ret && ret[0] == '\n')
-		free_db((void **)splited);
 	free(ret);
 	return (!ret && execute(a, b, splited, is_executed));
 }
