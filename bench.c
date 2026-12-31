@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 16:30:37 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/30 16:10:22 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/31 14:13:02 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ void	print_bench(double disorder, char *stg, char *comp, t_ops ops)
 		ft_dprintf(2, "[bench] strategy: %s / %s\n", stg, comp);
 	else
 		ft_dprintf(2, "[bench] strategy: %s\n", stg);
-	ft_dprintf(2, "[bench] total_ops: %u\n", ops.total);
+	ft_dprintf(2, "[bench] total_ops: %z\n", ops.total);
 	ft_dprintf(2, "[bench] sa: %u sb: %u ss: %u pa: %u pb: %u\n",
 		ops.sa, ops.sb, ops.ss, ops.pa, ops.pb);
 	ft_dprintf(2, "[bench] ra: %u rb: %u rr: %u rra: %u rrb: %u rrr: %u\n",

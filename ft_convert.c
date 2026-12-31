@@ -6,7 +6,7 @@
 /*   By: mhmichi <mhmichi@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/28 12:21:22 by mhmichi           #+#    #+#             */
-/*   Updated: 2026/12/31 10:50:30 by mhmichi          ###   ########.fr       */
+/*   Updated: 2026/12/31 14:10:17 by mhmichi          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -77,12 +77,12 @@ int	ft_duiputnbr_base(int fd, unsigned int n, char *base)
 		return (-1);
 	size = get_base_num_len(n, base_len);
 	result[size--] = '\0';
-	while (n > 0)
+	while (n >= base_len)
 	{
 		result[size--] = base[n % base_len];
 		n /= base_len;
 	}
-	result[size] = base[n % base_len];
+	result[size] = base[n];
 	return (ft_dputstr(fd, result));
 }
 
@@ -97,11 +97,11 @@ int	ft_dulputnbr_base(int fd, size_t n, char *base)
 		return (-1);
 	size = get_base_num_len(n, base_len);
 	result[size--] = '\0';
-	while (n > 0)
+	while (n >= base_len)
 	{
 		result[size--] = base[n % base_len];
 		n /= base_len;
 	}
-	result[size] = base[n % base_len];
+	result[size] = base[n];
 	return (ft_dputstr(fd, result));
 }
