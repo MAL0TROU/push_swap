@@ -63,7 +63,7 @@ Default strategy when no flag is specified. Chooses the algorithm based on stack
 - `disorder >= 0.5`: Radix sort (`complex_sort`)
 
 ## Collaborators contributions
-Both collaborators contributed meaningfully to the project. Everything was done by us, so we understand every line of our code.
+Both collaborators contributed meaningfully to the project.
 - Parser: `both`
 - Operations: `both`
 - Stack implementation: `oayache`
